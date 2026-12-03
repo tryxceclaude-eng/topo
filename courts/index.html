@@ -40,6 +40,14 @@
   .links a { color:var(--orange); font-size:.85rem; margin-right:12px; text-decoration:none; }
   .links a:hover { text-decoration:underline; }
   #list li:hover { background:#252525; }
+  button.on { background:#4dabf7; }
+  .map-drawing { cursor:crosshair !important; }
+  .pin-icon { font-size:26px; line-height:26px; text-align:center; filter:drop-shadow(0 1px 2px #000); }
+  .leaflet-tooltip.pin-label { background:#2b1f3d; color:#e5dbff; border:none; font-weight:600; box-shadow:none; }
+  .leaflet-tooltip.pin-label::before { display:none; }
+  .leaflet-tooltip.radius-label { background:#4dabf7; color:#fff; border:none; font-weight:700; }
+  .pop-btns { display:flex; gap:6px; margin-top:6px; }
+  .pop-btns button { padding:5px 8px; font-size:.8rem; }
   #list:empty::before { content:'Pick a location to see courts here.'; color:var(--muted); font-size:.9rem; }
 
   /* Desktop: big map on the left, scrollable results list on the right */
@@ -61,13 +69,15 @@
 <body>
 <header>
   <h1>🏀 Court <span>Finder</span></h1>
-  <div class="sub">Nearest basketball courts by car or bike, from OpenStreetMap. Tap a court to see the route. Tap the map to set your spot.</div>
+  <div class="sub">Nearest basketball courts by car or bike, from OpenStreetMap. Tap a court to see the route. Tap the map to set your start. ⭕ Draw area: drag from the centre outward. 📌 Pin: drops a pin on the typed address.</div>
 </header>
 
 <div class="controls">
   <button id="gps">📍 Use my location</button>
   <input id="addr" placeholder="…or type an address / place">
   <button id="search" class="ghost">Search</button>
+  <button id="pin" class="ghost" title="Put a pin on this address">📌 Pin</button>
+  <button id="draw" class="ghost" title="Drag on the map to draw the search area">⭕ Draw area</button>
   <select id="radius" title="Search radius">
     <option value="1000">1 km</option>
     <option value="3000" selected>3 km</option>
@@ -100,6 +110,10 @@ L.control.layers({ 'Map': streets, 'Satellite': satellite }).addTo(map);
 
 const courtLayer = L.layerGroup().addTo(map);
 let routeLine = null, homeMarker = null, home = null;
+let area = null;       // drawn circle {lat, lon, r} — when set, it replaces the radius dropdown
+let areaLayer = null;  // the circle shown on the map
+// Where travel times are measured from: your start point, or the circle's centre if you have no start yet
+const origin = () => home || (area && { lat: area.lat, lon: area.lon });
 
 const $ = id => document.getElementById(id);
 const setStatus = msg => $('status').textContent = msg;
@@ -190,11 +204,12 @@ async function getCourts(lat, lon, radius, signal) {
   return fetchOverpass(lat, lon, radius, signal);
 }
 
-function toCourts(raw, lat, lon, radius) {
-  return raw.filter(c => c.lat != null).map(c => ({
-    ...c, osm: 'https://www.openstreetmap.org/' + c.osm,
-    air: haversine(lat, lon, c.lat, c.lon), route: null, routeTime: null
-  })).filter(c => c.air <= radius).sort((a, b) => a.air - b.air);
+// center = middle of the search area (filter), o = start point (distances shown)
+function toCourts(raw, center, radius, o) {
+  return raw.filter(c => c.lat != null && haversine(center.lat, center.lon, c.lat, c.lon) <= radius)
+    .map(c => ({ ...c, osm: 'https://www.openstreetmap.org/' + c.osm,
+      air: haversine(o.lat, o.lon, c.lat, c.lon), route: null, routeTime: null }))
+    .sort((a, b) => a.air - b.air);
 }
 
 // ---------- 4. Travel distances: OSRM "table" service, ONE request for all courts ----------
@@ -211,7 +226,8 @@ const M = () => MODES[mode];
 const MAX_ROUTED = 25; // be polite to a free server: only route the 25 nearest
 async function addRouteDistances(courts, signal) {
   const subset = courts.slice(0, MAX_ROUTED);
-  const coords = [[home.lon, home.lat], ...subset.map(c => [c.lon, c.lat])]
+  const o = origin();
+  const coords = [[o.lon, o.lat], ...subset.map(c => [c.lon, c.lat])]
     .map(p => p[0].toFixed(6) + ',' + p[1].toFixed(6)).join(';');
   const res = await fetchWithTimeout(`${M().url}/table/v1/driving/${coords}?sources=0&annotations=distance,duration`, {}, 6000, signal);
   const data = await res.json();
@@ -236,7 +252,7 @@ function sortCourts(courts) {
 // Draw the actual route to one court (OSRM "route" service)
 async function showRoute(c) {
   try {
-    const res = await fetchWithTimeout(`${M().url}/route/v1/driving/${home.lon},${home.lat};${c.lon},${c.lat}?overview=full&geometries=geojson`, {}, 10000);
+    const res = await fetchWithTimeout(`${M().url}/route/v1/driving/${origin().lon},${origin().lat};${c.lon},${c.lat}?overview=full&geometries=geojson`, {}, 10000);
     const data = await res.json();
     if (data.code !== 'Ok') throw new Error(data.code);
     if (routeLine) routeLine.remove();
@@ -273,7 +289,7 @@ function render(courts) {
   const list = $('list'); list.innerHTML = '';
   courts.forEach((c, i) => {
     const title = c.tags.name || 'Basketball court';
-    const gmaps = `https://www.google.com/maps/dir/?api=1&origin=${home.lat},${home.lon}&destination=${c.lat},${c.lon}&travelmode=${M().gmaps}`;
+    const gmaps = `https://www.google.com/maps/dir/?api=1&origin=${origin().lat},${origin().lon}&destination=${c.lat},${c.lon}&travelmode=${M().gmaps}`;
     const street = `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${c.lat},${c.lon}`;
     const distHtml = c.route != null
       ? (sortBy === 'time'
@@ -306,7 +322,8 @@ function render(courts) {
     list.appendChild(li);
   });
   if (courts.length) {
-    const b = L.latLngBounds([[home.lat, home.lon], ...courts.slice(0, 5).map(c => [c.lat, c.lon])]);
+    const b = L.latLngBounds([[origin().lat, origin().lon], ...courts.slice(0, 5).map(c => [c.lat, c.lon])]);
+    if (areaLayer) b.extend(areaLayer.getBounds()); // keep the whole drawn circle in view
     map.fitBounds(b, { padding:[30, 30] });
   }
 }
@@ -321,26 +338,35 @@ function startTicker(msg) {              // live "… 3 s" counter so you can se
 }
 const stopTicker = () => clearInterval(ticker);
 
-async function searchFrom(lat, lon, label) {
-  const id = ++searchId;
-  if (currentSearch) currentSearch.abort(); // cancel the previous search's requests
-  currentSearch = new AbortController();
-  const signal = currentSearch.signal;
+// Set your start point (GPS, address, map tap, or a pin), then search
+function searchFrom(lat, lon, label) {
   home = { lat, lon };
   try { localStorage.setItem('courtHome', JSON.stringify(home)); } catch {}
   if (homeMarker) homeMarker.remove();
   homeMarker = L.marker([lat, lon]).addTo(map).bindPopup(label || 'You');
-  const radius = +$('radius').value;
-  startTicker(`Searching courts within ${fmt(radius)}…`);
+  return runSearch();
+}
+
+async function runSearch() {
+  const id = ++searchId;
+  if (currentSearch) currentSearch.abort(); // cancel the previous search's requests
+  currentSearch = new AbortController();
+  const signal = currentSearch.signal;
+  const o = origin();
+  if (!o) return;
+  // Search area: the drawn circle if there is one, otherwise the dropdown radius around your start
+  const center = area || o, radius = area ? area.r : +$('radius').value;
+  const where = area ? `in your circle (${fmt(radius)} radius)` : `within ${fmt(radius)}`;
+  startTicker(`Searching courts ${where}…`);
   let courts;
   try {
-    courts = toCourts(await getCourts(lat, lon, radius, signal), lat, lon, radius);
+    courts = toCourts(await getCourts(center.lat, center.lon, radius, signal), center, radius, o);
   } catch (e) {
     if (id === searchId) stopTicker(), setStatus('Could not load court data (' + e.message + '). Try again in a minute.');
     return;
   }
   if (id !== searchId) return;
-  if (!courts.length) { stopTicker(); render([]); return setStatus(`No courts mapped within ${fmt(radius)}. Try a bigger radius.`); }
+  if (!courts.length) { stopTicker(); render([]); return setStatus(`No courts mapped ${where}. Try a bigger ${area ? 'circle' : 'radius'}.`); }
 
   startTicker(`${courts.length} court${courts.length > 1 ? 's' : ''} found. Working out routes ${M().word}…`);
   let routed = true;
@@ -373,22 +399,127 @@ $('gps').onclick = () => {
 };
 
 // Geocoding: address → coordinates (OpenStreetMap Nominatim)
-async function geocode() {
+async function lookupAddress() {
   const q = $('addr').value.trim();
-  if (!q) return;
+  if (!q) return null;
   setStatus('Looking up address…');
   try {
     const res = await fetchWithTimeout('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(q));
     const hits = await res.json();
-    if (!hits.length) return setStatus('Address not found. Try adding the town name.');
-    searchFrom(+hits[0].lat, +hits[0].lon, hits[0].display_name.split(',').slice(0, 2).join(','));
-  } catch (e) { setStatus('Address lookup failed (' + e.message + ').'); }
+    if (!hits.length) { setStatus('Address not found. Try adding the town name.'); return null; }
+    return { lat: +hits[0].lat, lon: +hits[0].lon, name: hits[0].display_name.split(',').slice(0, 2).join(',').trim(), typed: q };
+  } catch (e) { setStatus('Address lookup failed (' + e.message + ').'); return null; }
+}
+async function geocode() {
+  const hit = await lookupAddress();
+  if (hit) searchFrom(hit.lat, hit.lon, hit.name);
 }
 $('search').onclick = geocode;
 $('addr').addEventListener('keydown', e => { if (e.key === 'Enter') geocode(); });
 
-map.on('click', e => searchFrom(e.latlng.lat, e.latlng.lng, 'Chosen spot'));
-$('radius').onchange = () => { if (home) searchFrom(home.lat, home.lon); };
+// ---------- 8. Pins: saved addresses, stay on the map (stored in this browser) ----------
+const pinLayer = L.layerGroup().addTo(map);
+let pins = [];
+try { pins = JSON.parse(localStorage.getItem('courtPins')) || []; } catch {}
+const savePins = () => { try { localStorage.setItem('courtPins', JSON.stringify(pins)); } catch {} };
+const pinIcon = L.divIcon({ className: 'pin-icon', html: '📌', iconSize: [26, 26], iconAnchor: [6, 24], popupAnchor: [6, -22] });
+
+function drawPins() {
+  pinLayer.clearLayers();
+  pins.forEach((p, i) => {
+    const box = document.createElement('div');
+    box.innerHTML = `<b></b><div class="pop-btns"><button class="use">Start here</button><button class="del ghost">Remove</button></div>`;
+    box.querySelector('b').textContent = p.name;       // textContent: an address can't inject HTML
+    const mk = L.marker([p.lat, p.lon], { icon: pinIcon, zIndexOffset: 1000 }).addTo(pinLayer) // stays clickable above the start marker
+      .bindTooltip(p.name, { permanent: true, direction: 'right', offset: [8, -12], className: 'pin-label' })
+      .bindPopup(box);
+    box.querySelector('.use').onclick = () => { mk.closePopup(); searchFrom(p.lat, p.lon, p.name); };
+    box.querySelector('.del').onclick = () => { pins.splice(i, 1); savePins(); drawPins(); };
+  });
+}
+$('pin').onclick = async () => {
+  const hit = await lookupAddress();
+  if (!hit) return;
+  pins.push({ name: hit.typed.length <= 30 ? hit.typed : hit.name, lat: hit.lat, lon: hit.lon });
+  savePins(); drawPins();
+  map.setView([hit.lat, hit.lon], Math.max(map.getZoom(), 14));
+  setStatus(`📌 Pinned "${pins[pins.length - 1].name}". Tap the pin to start a search from there.`);
+  $('addr').value = '';
+};
+drawPins();
+
+// ---------- 9. Draw a search circle: press, drag outward, let go ----------
+// Uses pointer events, so it works the same with a mouse and a finger.
+const box = map.getContainer();
+let drawing = false, drawStart = null, drawCircle = null, drawLine = null, suppressClick = false;
+const MAX_AREA = 50000; // 50 km: bigger than that and the route planner can't keep up
+
+function setDrawMode(on) {
+  drawing = on;
+  $('draw').classList.toggle('on', on);
+  box.classList.toggle('map-drawing', on);
+  box.style.touchAction = on ? 'none' : '';
+  if (on) { map.dragging.disable(); map.doubleClickZoom.disable(); setStatus('⭕ Press on the centre of your area and drag outward. Let go to search.'); }
+  else { map.dragging.enable(); map.doubleClickZoom.enable(); }
+  updateDrawButton();
+}
+function updateDrawButton() {
+  $('draw').textContent = drawing ? '✋ Drawing… (tap to cancel)' : area ? '✕ Clear area' : '⭕ Draw area';
+}
+function clearArea() {
+  area = null;
+  if (areaLayer) { areaLayer.remove(); areaLayer = null; }
+  updateDrawButton();
+}
+
+$('draw').onclick = () => {
+  if (drawing) { setDrawMode(false); setStatus('Drawing cancelled.'); return; }
+  if (area) { clearArea(); if (home) runSearch(); else { render([]); setStatus('Area cleared.'); } return; }
+  setDrawMode(true);
+};
+
+box.addEventListener('pointerdown', e => {
+  if (!drawing || e.target.closest('.leaflet-control')) return;
+  e.preventDefault();
+  drawStart = map.mouseEventToLatLng(e);
+  box.setPointerCapture(e.pointerId);
+  drawCircle = L.circle(drawStart, { radius: 1, color:'#4dabf7', weight:2, fillOpacity:.12, interactive:false }).addTo(map);
+  drawLine = L.polyline([drawStart, drawStart], { color:'#4dabf7', weight:3, dashArray:'6 6', interactive:false }).addTo(map)
+    .bindTooltip('', { permanent: true, direction: 'top', className: 'radius-label' });
+});
+box.addEventListener('pointermove', e => {
+  if (!drawing || !drawStart) return;
+  const cur = map.mouseEventToLatLng(e);
+  const r = Math.min(drawStart.distanceTo(cur), MAX_AREA); // Leaflet's distanceTo = metres on the globe
+  drawCircle.setRadius(r);
+  drawLine.setLatLngs([drawStart, cur]);
+  drawLine.setTooltipContent(fmt(r) + (r >= MAX_AREA ? ' (max)' : ''));
+});
+box.addEventListener('pointerup', e => {
+  if (!drawing || !drawStart) return;
+  const r = drawCircle.getRadius(), c = drawStart;
+  drawLine.remove(); drawLine = null; drawStart = null;
+  suppressClick = true; setTimeout(() => suppressClick = false, 50); // the release also fires a map "click"
+  if (r < 100) { drawCircle.remove(); drawCircle = null; setStatus('Too small: drag further from the centre.'); return; }
+  setDrawMode(false);
+  clearArea();
+  area = { lat: c.lat, lon: c.lng, r };
+  areaLayer = drawCircle.bindTooltip(`Search area · ${fmt(r)} radius`, { sticky: true });
+  drawCircle = null;
+  updateDrawButton();
+  runSearch();
+});
+box.addEventListener('pointercancel', () => {
+  if (drawCircle) drawCircle.remove();
+  if (drawLine) drawLine.remove();
+  drawCircle = drawLine = drawStart = null;
+});
+
+map.on('click', e => {
+  if (drawing || suppressClick) return;
+  searchFrom(e.latlng.lat, e.latlng.lng, 'Chosen spot');
+});
+$('radius').onchange = () => { clearArea(); if (home) runSearch(); };
 $('mode').value = mode;
 $('sort').value = sortBy;
 $('sort').onchange = () => {
@@ -399,7 +530,7 @@ $('sort').onchange = () => {
 $('mode').onchange = () => {
   mode = $('mode').value;
   try { localStorage.setItem('courtMode', mode); } catch {}
-  if (home) searchFrom(home.lat, home.lon);
+  if (origin()) runSearch();
 };
 
 try {
