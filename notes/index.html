@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>Notes</title>
+<style>
+  :root { --orange:#e8590c; --bg:#111; --card:#1c1c1c; --text:#eee; --muted:#999; }
+  * { box-sizing:border-box; }
+  html, body { height:100%; }
+  body { margin:0; font-family:system-ui, sans-serif; background:var(--bg); color:var(--text);
+         display:flex; flex-direction:column; padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  header { padding:12px 14px 6px; }
+  h1 { margin:0; font-size:1.3rem; }
+  h1 span { color:var(--orange); }
+  .sub { color:var(--muted); font-size:.85rem; margin-top:2px; }
+  .bar { display:flex; gap:8px; padding:8px 14px; }
+  button { padding:10px 12px; border-radius:8px; border:none; font-size:.95rem; cursor:pointer; background:var(--orange); color:#fff; font-weight:600; }
+  button.ghost { background:#2a2a2a; color:var(--text); }
+  button.danger { background:#3d1f1f; color:#ffa8a8; }
+  .bar .grow { flex:1; }
+  #tabs { display:flex; gap:6px; padding:0 14px 8px; overflow-x:auto; scrollbar-width:none; }
+  #tabs::-webkit-scrollbar { display:none; }
+  .tab { flex:0 0 auto; max-width:160px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; background:var(--card); color:var(--muted);
+         padding:8px 12px; border-radius:999px; font-size:.9rem; cursor:pointer; border:1px solid transparent; }
+  .tab.on { color:var(--text); border-color:var(--orange); }
+  #editor { flex:1; margin:0 14px 8px; padding:12px; border-radius:10px; border:1px solid #333; background:#222; color:var(--text);
+            font:1rem/1.5 system-ui, sans-serif; resize:none; min-height:0; }
+  #editor:focus { outline:2px solid var(--orange); border-color:transparent; }
+  #status { padding:0 14px 12px; color:var(--muted); font-size:.8rem; min-height:1.4em; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Private <span>Notes</span></h1>
+  <div class="sub">Lives in this tab only. Close the tab and it's gone. Nothing is sent anywhere.</div>
+</header>
+<div class="bar">
+  <button id="new">+ New</button>
+  <button id="del" class="ghost">Delete note</button>
+  <span class="grow"></span>
+  <button id="wipe" class="danger">Wipe all</button>
+</div>
+<div id="tabs"></div>
+<textarea id="editor" placeholder="Write something..." autocomplete="off" autocapitalize="sentences" spellcheck="false"></textarea>
+<div id="status"></div>
+
+<script>
+// Storage = sessionStorage: survives a refresh, dies when the tab/browser session closes.
+// If it's unavailable (private mode quirks), fall back to plain memory, which dies even sooner.
+const KEY = "notes.v1";
+let mem = null;
+const store = {
+  get() { try { return sessionStorage.getItem(KEY); } catch (e) { return mem; } },
+  set(v) { try { sessionStorage.setItem(KEY, v); } catch (e) { mem = v; } },
+  clear() { try { sessionStorage.removeItem(KEY); } catch (e) {} mem = null; }
+};
+
+let notes = [];   // [{id, text}]
+let cur = null;   // current id
+
+function load() {
+  try { const s = JSON.parse(store.get() || "null"); if (s && Array.isArray(s.notes)) { notes = s.notes; cur = s.cur; } } catch (e) {}
+  if (!notes.length) addNote();
+  if (!notes.some(n => n.id === cur)) cur = notes[0].id;
+}
+function save() { store.set(JSON.stringify({ notes, cur })); }
+function addNote() { const n = { id: Date.now() + Math.random(), text: "" }; notes.push(n); cur = n.id; return n; }
+const active = () => notes.find(n => n.id === cur);
+const title = n => (n.text.trim().split("\n")[0] || "Empty note").slice(0, 40);
+
+const tabs = document.getElementById("tabs"), ed = document.getElementById("editor"), st = document.getElementById("status");
+
+function render(focus) {
+  tabs.textContent = "";
+  notes.forEach(n => {
+    const d = document.createElement("div");
+    d.className = "tab" + (n.id === cur ? " on" : "");
+    d.textContent = title(n);               // textContent, never innerHTML: no injection from note text
+    d.onclick = () => { cur = n.id; save(); render(true); };
+    tabs.appendChild(d);
+  });
+  ed.value = active().text;
+  const on = tabs.querySelector(".on"); if (on) on.scrollIntoView({ inline: "nearest", block: "nearest" });
+  if (focus) ed.focus();
+  st.textContent = notes.length + (notes.length === 1 ? " note" : " notes");
+}
+
+ed.addEventListener("input", () => {
+  active().text = ed.value; save();
+  const on = tabs.querySelector(".on"); if (on) on.textContent = title(active());
+});
+document.getElementById("new").onclick = () => { addNote(); save(); render(true); };
+document.getElementById("del").onclick = () => {
+  if (active().text.trim() && !confirm("Delete this note?")) return;
+  notes = notes.filter(n => n.id !== cur);
+  if (!notes.length) addNote();
+  cur = notes[notes.length - 1].id; save(); render();
+};
+document.getElementById("wipe").onclick = () => {
+  if (!confirm("Wipe ALL notes? No undo.")) return;
+  store.clear(); notes = []; addNote(); save(); render();
+};
+
+load(); render();
+</script>
+</body>
+</html>
