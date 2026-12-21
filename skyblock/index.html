@@ -125,6 +125,16 @@
   .src{margin-top:12px;font-size:12px;color:var(--t3);display:flex;gap:12px}
   .grp{padding:16px 16px 8px;font-size:13px;font-weight:500;color:var(--t2);background:var(--deep)}
   .item + .grp,.grp + .item{border-top:1px solid var(--line)}
+  .pw{margin-bottom:16px}
+  .pw-pick{display:grid;grid-template-columns:200px 120px minmax(0,1fr);gap:4px 16px;padding:12px 0;border-top:1px solid var(--line);align-items:baseline}
+  .pw-pick:first-of-type{border-top:0;padding-top:0}
+  .pw-pick .w{font-size:13px;color:var(--t3)}
+  .pw-pick .p{font-size:16px;font-weight:500}
+  .pw-pick .y{font-size:13px;color:var(--t1)}
+  .pw-pick .a{grid-column:3;font-size:13px;color:var(--t2)}
+  .pw-facts{margin:16px 0 0;padding:12px 0 0 16px;border-top:1px solid var(--line);color:var(--t2);font-size:13px}
+  .pw-facts li{margin:4px 0}
+  @media (max-width:860px){.pw-pick{grid-template-columns:1fr}.pw-pick .a{grid-column:1}}
   .after{margin:16px 0 0;color:var(--t3);font-size:13px}
   .empty{padding:32px;text-align:center;color:var(--t3)}
 
@@ -188,6 +198,7 @@
 <div class="wrap">
   <section class="view" id="tierView">
     <p class="intro" id="intro"></p>
+    <div id="extra"></div>
     <div class="filters">
       <div class="seg" id="seg"></div>
       <input class="search" id="q" type="search" placeholder="Search" aria-label="Search items">
@@ -292,6 +303,11 @@ function renderTier(){
   const list = document.getElementById("list");
   if (!items.length) { list.innerHTML = `<div class="empty">Nothing matches</div>`; return; }
   document.getElementById("after").textContent = t.notNeeded || "";
+  const pw = t.power;
+  document.getElementById("extra").innerHTML = pw ? `<div class="block pw"><h3>${esc(pw.title)}</h3>
+    ${pw.picks.map(k => `<div class="pw-pick"><span class="w">${esc(k.when)}</span><span class="p">${esc(k.power)}</span><span class="y">${esc(k.why)}</span><span class="a">${esc(k.alt)}</span></div>`).join("")}
+    <ul class="pw-facts">${pw.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
+    <p class="sh-skip" style="margin:12px 0 0">${link(pw.source, "Powers on the wiki")}</p></div>` : "";
   let lastGroup = null;
   list.innerHTML = items.map(it => {
     const grp = it.group && it.group !== lastGroup ? `<div class="grp">${esc(it.group)}</div>` : "";
