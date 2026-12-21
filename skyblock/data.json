@@ -207,7 +207,7 @@
      "howToGet": "Already owned (Golemsmith Gertrude: Reassembled Golemheart + 64 Iron)",
      "requirements": "none",
      "status": "have",
-     "statusNote": "Reworked into a Mining pet in 0.28 (Dec 8 2026). At lvl 94 and Uncommon or higher that is roughly +180 Defense and +90 Strength in the Hollows (calculated, wiki page flagged possibly outdated). Use it for Bal, Automatons and Goblins. Check its rarity.",
+     "statusNote": "Reworked into a Mining pet in 0.28 (Dec 8 2026). At lvl 94 and Uncommon or higher that is roughly +180 Defense and +90 Strength in the Hollows (calculated, wiki page flagged possibly outdated). Use it for Bal, Automatons and Goblins. Check its rarity. Best pet for the combat crystals until you have a Mole or Armadillo.",
      "priority": 9,
      "verified": true,
      "source": "https://hypixelskyblock.minecraft.wiki/w/Golem_Pet"
@@ -414,7 +414,7 @@
      "requirements": "HOTM IV",
      "status": "blocked",
      "statusNote": "Blocked: Ruby Drill first, plus 960 Sludge Juice.",
-     "priority": 2,
+     "priority": 4,
      "verified": true,
      "source": "https://hypixelskyblock.minecraft.wiki/w/Gemstone_Drill_LT-522"
     },
@@ -426,7 +426,7 @@
      "requirements": "HOTM V",
      "status": "blocked",
      "statusNote": "Blocked: HOTM 5 (60,000 HOTM XP above tier 4) and Gemstone Drill.",
-     "priority": 3,
+     "priority": 5,
      "verified": true,
      "source": "https://hypixelskyblock.minecraft.wiki/w/Gemstone_Drill_LT-522"
     },
@@ -438,7 +438,7 @@
      "requirements": "HOTM V",
      "status": "blocked",
      "statusNote": "Blocked: HOTM 5 and Flawless gems (1 Flawless = 1,024,000 Rough equivalent).",
-     "priority": 4,
+     "priority": 6,
      "verified": true,
      "source": "https://hypixelskyblock.minecraft.wiki/w/Amber_Necklace"
     },
@@ -450,7 +450,7 @@
      "requirements": "Mining XXX (30); you have 25",
      "status": "blocked",
      "statusNote": "Blocked: Mining 30. Keep any Jaderald you get.",
-     "priority": 5,
+     "priority": 7,
      "verified": true,
      "source": "https://hypixelskyblock.minecraft.wiki/w/Jaderald"
     },
@@ -462,7 +462,7 @@
      "requirements": "Mining XV, HOTM II",
      "status": "blocked",
      "statusNote": "Blocked by 153,600 Diamonds. Low priority.",
-     "priority": 6,
+     "priority": 8,
      "verified": true,
      "source": "https://hypixelskyblock.minecraft.wiki/w/Diamonite"
     },
@@ -474,7 +474,7 @@
      "requirements": "HOTM VI",
      "status": "blocked",
      "statusNote": "Blocked: HOTM 6 and huge gem costs.",
-     "priority": 7,
+     "priority": 9,
      "verified": true,
      "source": "https://hypixelskyblock.minecraft.wiki/w/Armor_of_Divan"
     },
@@ -486,7 +486,7 @@
      "requirements": "HOTM VII",
      "status": "blocked",
      "statusNote": "Endgame. 50M coins on ironman is months away.",
-     "priority": 8,
+     "priority": 10,
      "verified": true,
      "source": "https://hypixelskyblock.minecraft.wiki/w/Divan's_Drill"
     },
@@ -498,7 +498,7 @@
      "requirements": "Ender Pearl VIII = 25,000 (you have 842)",
      "status": "blocked",
      "statusNote": "Blocked: ~24,200 more Ender Pearls. Endermen now drop only 1 pearl (Nov 2026); Zealots drop 4. Enderman minions are the ironman path.",
-     "priority": 9,
+     "priority": 11,
      "verified": true,
      "source": "https://hypixelskyblock.minecraft.wiki/w/Ender_Pearl"
     },
@@ -510,7 +510,7 @@
      "requirements": "End Stone III (you have IV) and Raw Chicken V for the Enchanted Egg",
      "status": "blocked",
      "statusNote": "Check your Raw Chicken collection. Value is low until you have an AOTE.",
-     "priority": 10,
+     "priority": 12,
      "verified": true,
      "source": "https://hypixelskyblock.minecraft.wiki/w/Endermite_Pet"
     },
@@ -522,7 +522,7 @@
      "requirements": "Rotten Flesh VII = 10,000 (you have 127)",
      "status": "blocked",
      "statusNote": "Blocked: 81,920 Rotten Flesh. A Zombie minion project.",
-     "priority": 11,
+     "priority": 13,
      "verified": true,
      "source": "https://hypixelskyblock.minecraft.wiki/w/Zombie_Sword"
     },
@@ -534,9 +534,33 @@
      "requirements": "none listed",
      "status": "blocked",
      "statusNote": "Blocked: Jungle Hearts (source not confirmed here; check the wiki). Only useful once you mine gems.",
-     "priority": 12,
+     "priority": 14,
      "verified": true,
      "source": "https://hypixelskyblock.minecraft.wiki/w/Jungle_Amulet"
+    },
+    {
+     "slot": "Pet (Hollows travel + tank)",
+     "name": "Armadillo Pet (Legendary target)",
+     "stats": "Lv100 Legendary: +200 Defense, rideable, Tunneller (breaks every block in its path in the Crystal Hollows using your held item), Rolling Miner (next gemstone 2x drops every 20 s), Long Claws (+300 Mining Spread on Hard Stone). Energy 300; Hard Stone costs 0.2 per block",
+     "howToGet": "Hatch a Prehistoric Egg by walking: Common 4,000 steps ... Legendary 100,000 steps (6.25% to reach Legendary). Eggs come from Crystal Hollows treasure chests and nucleus loot. Mythic: Kat, 1M coins + Frozen Scute",
+     "requirements": "A Prehistoric Egg",
+     "status": "blocked",
+     "statusNote": "Blocked: needs an egg from Hollows chests or nucleus runs. Best travel pet for nucleus runs: ride between quadrants while it tunnels.",
+     "priority": 2,
+     "verified": true,
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Armadillo_Pet"
+    },
+    {
+     "slot": "Pet (gemstone grinding)",
+     "name": "Scatha Pet (Legendary target)",
+     "stats": "Lv100 Legendary: +100 Mining Speed, +125 Mining Fortune, Burrowing (+50% Treasure Chest chance), Gemstone Infusion (+100 Gemstone Fortune on drills), Bejeweled Eyes (+20% Gemstone Powder)",
+     "howToGet": "Drops as Common from the Scatha worm in the Crystal Hollows (0.75%). Kat upgrades: 50k + 4 Gemstone Mixture, 100k + 8, 250k + 16, 500k + 32 (60 Mixtures and 900k coins total, up to 30% cheaper at high pet level)",
+     "requirements": "Scatha drop; Gemstone Mixtures (Fine gems + Sludge Juice)",
+     "status": "blocked",
+     "statusNote": "Blocked: drop plus 60 Gemstone Mixtures. The best pet for gem and powder mining between runs, not for the runs themselves. Very expensive on ironman.",
+     "priority": 3,
+     "verified": true,
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Scatha_Pet"
     }
    ],
    "intro": "Later / endgame mining"
@@ -831,5 +855,6 @@
    "url": "https://hypixelskyblock.minecraft.wiki/w/Ender_Gauntlet",
    "reliability": "High"
   }
- ]
+ ],
+ "petRanking": true
 }
