@@ -235,8 +235,8 @@
      "stats": "+25 Mining Speed, permanent Haste III",
      "howToGet": "Haste Talisman, then + 128 and + 256 Enchanted Cobblestone",
      "requirements": "Cobblestone VIII (you have IX)",
-     "status": "can_get_now",
-     "statusNote": "Faster tunnelling between crystals",
+     "status": "have",
+     "statusNote": "Already in your bag",
      "priority": 11,
      "verified": true,
      "source": "https://hypixelskyblock.minecraft.wiki/w/Haste_Ring"
@@ -446,8 +446,8 @@
      "stats": "Artifact: +25 Mining Speed, permanent Haste III, Epic (Accessory Power 12). Ring: +10 Mining Speed, Haste II",
      "howToGet": "Ring = Haste Talisman + 128 Enchanted Cobblestone; Artifact = Ring + 256 Enchanted Cobblestone",
      "requirements": "Ring Cobblestone VI, Artifact Cobblestone VIII (0.28 patch notes; one wiki page still says IX). You have IX",
-     "status": "can_get_now",
-     "statusNote": "Your +25 Mining Speed from accessories may already be this. Check your bag first.",
+     "status": "have",
+     "statusNote": "Already in your bag",
      "priority": 3,
      "verified": true,
      "source": "https://hypixelskyblock.minecraft.wiki/w/Haste_Ring"
@@ -456,7 +456,7 @@
      "slot": "Accessory",
      "name": "Titanium Talisman",
      "stats": "+15 Mining Speed, Uncommon (Accessory Power 5)",
-     "howToGet": "Forge: 2 Refined Titanium (10,240 Titanium), 14 h",
+     "howToGet": "Forge: 2 Refined Titanium (5,120 Titanium), 14 h",
      "requirements": "HOTM II",
      "status": "can_get_now",
      "statusNote": "Only if you have the Titanium. Later: Titanium Ring (HOTM III, +6 Refined Titanium, 20 h).",
@@ -743,23 +743,23 @@
      "slot": "Accessory",
      "name": "Haste Talisman → Ring → Artifact",
      "stats": "Ring: +10 Mining Speed, permanent Haste II. Artifact: +25 Mining Speed, Haste III",
-     "howToGet": "Haste Talisman, then Ring and Artifact with Enchanted Cobblestone",
-     "requirements": "Ring Cobblestone VII, Artifact Cobblestone VIII (you have IX)",
-     "status": "can_get_now",
-     "statusNote": "Wiki pages disagree on the Enchanted Cobblestone amount (16 vs 128), check the recipe in game",
+     "howToGet": "Craft: 256 Enchanted Cobblestone, 1 Haste Ring",
+     "requirements": "Cobblestone VIII (you have IX)",
+     "status": "have",
+     "statusNote": "Already in your bag",
      "priority": 1,
      "verified": true,
-     "source": "https://hypixelskyblock.minecraft.wiki/w/Accessories/Obtained_From_Collections_or_Recipes"
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Haste_Artifact"
     },
     {
      "group": "Mining",
      "slot": "Accessory",
      "name": "Titanium Talisman → Ring → Artifact → Relic",
      "stats": "+15 Mining Speed (Talisman) up to +60 (Relic, Legendary 16 AP)",
-     "howToGet": "Forge from Refined Titanium: Talisman 2, Ring +6, Artifact +12, Relic +20",
-     "requirements": "HOTM II / III / IV / V",
+     "howToGet": "Forge: 2 Refined Titanium",
+     "requirements": "HOTM 2",
      "status": "can_get_now",
-     "statusNote": "Start the Talisman now (HOTM II, 14 h). The Relic needs HOTM V",
+     "statusNote": "5,120 Titanium in total. Upgrades up to the Relic at HOTM V",
      "priority": 2,
      "verified": true,
      "source": "https://hypixelskyblock.minecraft.wiki/w/Titanium_Talisman"
@@ -769,7 +769,7 @@
      "slot": "Accessory",
      "name": "King Talisman",
      "stats": "+10 HOTM XP per commission",
-     "howToGet": "Free: talk to all 7 Dwarven Kings, one per SkyBlock day",
+     "howToGet": "Talk to the King in the Dwarven Mines Royal Palace on seven different SkyBlock days, once for each of the 7 kings. The king changes every SkyBlock day (20 minutes).",
      "requirements": "none",
      "status": "can_get_now",
      "statusNote": "Don't buy it from Rusty for 500k",
@@ -782,39 +782,39 @@
      "slot": "Accessory",
      "name": "Mine Affinity Talisman",
      "stats": "+25 Speed on mining islands",
-     "howToGet": "Crafted since 0.28 (1 Enchanted Cobblestone + 4 Enchanted Coal). The older wiki NPC page still lists the Combat Merchant at 2,500 coins",
-     "requirements": "Coal III",
-     "status": "can_get_now",
-     "statusNote": "Faster walking between crystals",
+     "howToGet": "Craft: 4 Enchanted Coal, 1 Enchanted Cobblestone",
+     "requirements": "Coal III (you have VII)",
+     "status": "have",
+     "statusNote": "Already in your bag",
      "priority": 4,
      "verified": true,
-     "source": "https://hypixelskyblock.minecraft.wiki/w/Accessories/Obtained_From_NPC_Shop"
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Mine_Affinity_Talisman"
     },
     {
      "group": "Mining",
      "slot": "Accessory",
      "name": "Jungle Amulet",
      "stats": "+10 Gemstone Fortune",
-     "howToGet": "Odawa in the Jungle: 4 Jungle Hearts + 500 Sludge Juice",
-     "requirements": "Jungle Hearts (from the Hollows)",
-     "status": "blocked",
+     "howToGet": "Buy from Odawa (Crystal Hollows, Jungle (moves per lobby)): 500 Sludge Juice + 4 Jungle Heart",
+     "requirements": "Mining 12, HOTM 4",
+     "status": "can_get_now",
      "statusNote": "Only matters once you mine gems. Buy the Jungle Key from Odawa first",
      "priority": 5,
      "verified": true,
-     "source": "https://hypixelskyblock.minecraft.wiki/w/Accessories/Obtained_From_NPC_Shop"
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Jungle_Amulet"
     },
     {
      "group": "Mining",
      "slot": "Accessory",
      "name": "Personal Mining Compactor 4000",
      "stats": "Auto-compacts mining sack items",
-     "howToGet": "Craft with Enchanted Redstone Dust",
-     "requirements": "Emerald III (you have III)",
-     "status": "can_get_now",
-     "statusNote": "Quality of life while tunnelling. Counts for Accessory Power too",
+     "howToGet": "Craft: 6 Enchanted Redstone Dust",
+     "requirements": "Redstone Dust II (you have VII)",
+     "status": "have",
+     "statusNote": "Already in your bag",
      "priority": 6,
      "verified": true,
-     "source": "https://hypixelskyblock.minecraft.wiki/w/Accessories/Obtained_From_Collections_or_Recipes"
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Personal_Mining_Compactor_4000"
     },
     {
      "group": "Mining",
@@ -847,26 +847,13 @@
      "slot": "Accessory",
      "name": "Healing Talisman",
      "stats": "+2 Vitality",
-     "howToGet": "Craft: Revenant Viscera + Undead Catalyst",
-     "requirements": "Zombie Slayer III (changed in 0.28; one wiki page still says Lily Pad III)",
+     "howToGet": "Craft: 4 Revenant Viscera, 1 Undead Catalyst",
+     "requirements": "Zombie Slayer 3",
      "status": "blocked",
      "statusNote": "Comes naturally after the Wand of Healing grind",
      "priority": 9,
      "verified": true,
-     "source": "https://hypixelskyblock.minecraft.wiki/w/Accessories/Obtained_From_Collections_or_Recipes"
-    },
-    {
-     "group": "Survival and combat",
-     "slot": "Accessory",
-     "name": "Gravity Talisman",
-     "stats": "+1 to +10 Strength and Defense, more the further you are from island spawn",
-     "howToGet": "Craft: Obsidian",
-     "requirements": "Obsidian III (you have IV)",
-     "status": "can_get_now",
-     "statusNote": "Deep in the Hollows you're far from spawn, so it's close to max there",
-     "priority": 10,
-     "verified": true,
-     "source": "https://hypixelskyblock.minecraft.wiki/w/Accessories/Obtained_From_Collections_or_Recipes"
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Healing_Talisman"
     },
     {
      "group": "Survival and combat",
@@ -877,7 +864,7 @@
      "requirements": "none",
      "status": "can_get_now",
      "statusNote": "Nearly useless effect, but 3 Accessory Power each for 500 coins",
-     "priority": 11,
+     "priority": 10,
      "verified": true,
      "source": "https://hypixelskyblock.minecraft.wiki/w/Accessories/Obtained_From_NPC_Shop"
     },
@@ -886,47 +873,60 @@
      "slot": "Accessory",
      "name": "Scavenger Talisman",
      "stats": "+0.5 coins per enemy level killed",
-     "howToGet": "Crafted since 0.28 (Golden Sword + 16 Enchanted Gold); older NPC page says Combat Merchant 10,000",
-     "requirements": "Gold V (you have VII)",
+     "howToGet": "Craft: 16 Enchanted Gold Ingot, 1 Golden Sword",
+     "requirements": "Gold Ingot V (you have VII)",
      "status": "can_get_now",
      "statusNote": "Coins and Accessory Power",
+     "priority": 11,
+     "verified": true,
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Scavenger_Talisman"
+    },
+    {
+     "group": "Cheap Accessory Power fillers",
+     "slot": "Accessory",
+     "name": "Gravity Talisman",
+     "stats": "+5 Accessory Power. Since 0.28 it only makes you fall faster when switched on",
+     "howToGet": "Craft: 144 Obsidian",
+     "requirements": "Obsidian III (you have IV)",
+     "status": "can_get_now",
+     "statusNote": "Cheapest +5 there is. Leave the effect off",
      "priority": 12,
      "verified": true,
-     "source": "https://hypixelskyblock.minecraft.wiki/w/Accessories/Obtained_From_NPC_Shop"
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Gravity_Talisman"
     },
     {
      "group": "Cheap Accessory Power fillers",
      "slot": "Accessory",
      "name": "Talisman of Coins",
      "stats": "Coins appear around you on public islands",
-     "howToGet": "Craft: 32 Emerald",
+     "howToGet": "Craft: 128 Emerald",
      "requirements": "Emerald II (you have III)",
-     "status": "can_get_now",
-     "statusNote": "Cheap Accessory Power",
+     "status": "have",
+     "statusNote": "Already in your bag",
      "priority": 13,
      "verified": true,
-     "source": "https://hypixelskyblock.minecraft.wiki/w/Accessories/Obtained_From_Collections_or_Recipes"
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Talisman_of_Coins"
     },
     {
      "group": "Cheap Accessory Power fillers",
      "slot": "Accessory",
      "name": "Magnetic Talisman",
      "stats": "3x item pickup range",
-     "howToGet": "Craft: Enchanted Redstone and Lapis blocks",
-     "requirements": "Emerald III (you have III)",
-     "status": "can_get_now",
-     "statusNote": "Cheap Accessory Power",
+     "howToGet": "Craft: 4 Enchanted Redstone Block, 3 Enchanted Lapis Lazuli Block",
+     "requirements": "Redstone Dust VIII (you have VII)",
+     "status": "blocked",
+     "statusNote": "Needs 102,400 Redstone and 76,800 Lapis, so not a cheap filler",
      "priority": 14,
      "verified": true,
-     "source": "https://hypixelskyblock.minecraft.wiki/w/Accessories/Obtained_From_Collections_or_Recipes"
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Magnetic_Talisman"
     },
     {
      "group": "Cheap Accessory Power fillers",
      "slot": "Accessory",
      "name": "Experience Ring",
      "stats": "+10% XP orbs, Rare (8 AP)",
-     "howToGet": "Craft: 72 Enchanted Lapis",
-     "requirements": "Lapis V (you have V)",
+     "howToGet": "Craft: 72 Enchanted Lapis Lazuli",
+     "requirements": "Lapis Lazuli V (you have V)",
      "status": "can_get_now",
      "statusNote": "Best value filler you can make: 8 AP",
      "priority": 15,
@@ -938,72 +938,72 @@
      "slot": "Accessory",
      "name": "Speed Talisman",
      "stats": "+1 Speed",
-     "howToGet": "Craft: 12 Sugar Cane",
+     "howToGet": "Craft: 108 Sugar Cane",
      "requirements": "Sugar Cane II",
      "status": "can_get_now",
      "statusNote": "Check your Sugar Cane collection",
      "priority": 16,
      "verified": true,
-     "source": "https://hypixelskyblock.minecraft.wiki/w/Accessories/Obtained_From_Collections_or_Recipes"
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Speed_Talisman"
     },
     {
      "group": "Cheap Accessory Power fillers",
      "slot": "Accessory",
      "name": "Feather Talisman",
      "stats": "+5 blocks safe fall height",
-     "howToGet": "Craft: 12 Feathers",
+     "howToGet": "Craft: 108 Feather",
      "requirements": "Feather IV",
      "status": "can_get_now",
      "statusNote": "Check your Feather collection. Useful for the Hollows drops",
      "priority": 17,
      "verified": true,
-     "source": "https://hypixelskyblock.minecraft.wiki/w/Accessories/Obtained_From_Collections_or_Recipes"
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Feather_Talisman"
     },
     {
      "group": "Cheap Accessory Power fillers",
      "slot": "Accessory",
      "name": "Potion Affinity Talisman",
      "stats": "+10% potion duration",
-     "howToGet": "Craft: 16 Nether Wart",
+     "howToGet": "Craft: 144 Nether Wart",
      "requirements": "Nether Wart III",
      "status": "can_get_now",
      "statusNote": "Check your Nether Wart collection. Longer Haste potions",
      "priority": 18,
      "verified": true,
-     "source": "https://hypixelskyblock.minecraft.wiki/w/Accessories/Obtained_From_Collections_or_Recipes"
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Potion_Affinity_Talisman"
     },
     {
      "group": "Cheap Accessory Power fillers",
      "slot": "Accessory",
      "name": "Vaccine Talisman",
      "stats": "-10% Poison",
-     "howToGet": "Craft: Poisonous Potato",
+     "howToGet": "Craft: 9 Poisonous Potato",
      "requirements": "Potato III",
      "status": "can_get_now",
      "statusNote": "Check your Potato collection",
      "priority": 19,
      "verified": true,
-     "source": "https://hypixelskyblock.minecraft.wiki/w/Accessories/Obtained_From_Collections_or_Recipes"
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Vaccine_Talisman"
     },
     {
      "group": "Cheap Accessory Power fillers",
      "slot": "Accessory",
      "name": "Emerald Ring",
      "stats": "5 coins every 60 s, Uncommon (5 AP)",
-     "howToGet": "Craft: 8 Enchanted Emerald",
-     "requirements": "Emerald V (you have III)",
+     "howToGet": "Craft: 64 Enchanted Emerald, 1 Emerald Talisman",
+     "requirements": "Emerald VII (you have III)",
      "status": "blocked",
-     "statusNote": "Cheap Accessory Power",
+     "statusNote": "Needs the Emerald Talisman first (Emerald V)",
      "priority": 20,
      "verified": true,
-     "source": "https://hypixelskyblock.minecraft.wiki/w/Accessories/Obtained_From_Collections_or_Recipes"
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Emerald_Ring"
     }
    ],
    "power": {
     "title": "Maxwell power: which to pick",
     "facts": [
      "Accessory Power (formerly Magical Power, renamed July 2026) comes from every accessory in your bag: Common 3, Uncommon 5, Rare 8, Epic 12, Legendary 16, Mythic 22",
-     "Target before nucleus runs: about 70 Accessory Power. That's every 'can get now' talisman on this tab (Haste Artifact 12, Experience Ring 8, the rest 3 to 5 each). At 70 AP Protected gives about +29 Health and +27 Defense, at 150 AP about +67 and +62 (calculated from the wiki's 250 AP values)",
+     "You have 24 Accessory Power now. The talisman finder has a route to about 100 with 19 easy accessories",
      "Accessory Power is not required for nucleus runs. It only adds combat stats, tuning points and 1 SkyBlock XP per point",
      "Your power turns Accessory Power into stats. No power gives Mining Speed or Mining Fortune, so pick it for survival and combat in the Hollows",
      "With only a few accessories the power's stats are small. More cheap accessories matter more than the choice of power right now"
@@ -1030,7 +1030,12 @@
     ],
     "source": "https://hypixelskyblock.minecraft.wiki/w/Powers"
    },
-   "notNeeded": "Each accessory family only counts once: a Haste Artifact replaces the Haste Ring in your bag. Upgrade lines first, then fill with cheap Commons for Accessory Power"
+   "notNeeded": "Each accessory family only counts once: a Haste Artifact replaces the Haste Ring in your bag. Upgrade lines first, then fill with cheap Commons for Accessory Power",
+   "link": {
+    "url": "talismans/",
+    "text": "Open the talisman finder",
+    "note": "Works out the fastest route to your target Accessory Power from live game data"
+   }
   }
  ],
  "hotm": {
@@ -1161,6 +1166,11 @@
  },
  "oldGuides": [
   {
+   "old": "Gravity Talisman gives Strength and Defense",
+   "now": "Only increases gravity when switched on",
+   "date": "Dec 8 2026 (0.28)"
+  },
+  {
    "old": "Raider Axe",
    "now": "Raider Sword (same item ID RAIDER_AXE)",
    "date": "Jun 23 2025 (0.23)"
@@ -1249,7 +1259,6 @@
  "missingInfo": [
   "Rarity of your Iron Golem and Copper Golem pets (changes Subterranean Battler and Well-Oiled/Logistics).",
   "Current HOTM perk levels (/hotm) and HOTM XP progress to tier 5.",
-  "Which 5 accessories you have (is the +25 Mining Speed a Haste Artifact?).",
   "Whether commission milestones 3 and 4 are claimable (280 done, milestone 2 shown).",
   "Raw Chicken, Sugar Cane, Nether Wart and Wheat collections (Endermite, Speed Talisman at Sugar Cane II, Potion Affinity at Nether Wart III, Farming Talisman at Wheat VII).",
   "Iron, Gold, Lapis, Titanium and Cobblestone actually in inventory or sacks (collection count is not stock).",

@@ -304,10 +304,10 @@ function renderTier(){
   if (!items.length) { list.innerHTML = `<div class="empty">Nothing matches</div>`; return; }
   document.getElementById("after").textContent = t.notNeeded || "";
   const pw = t.power;
-  document.getElementById("extra").innerHTML = pw ? `<div class="block pw"><h3>${esc(pw.title)}</h3>
+  document.getElementById("extra").innerHTML = (t.link ? `<div class="block" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap"><span style="color:var(--t2)">${esc(t.link.note)}</span><a href="${esc(t.link.url)}" style="background:var(--t1);color:var(--bg);padding:8px 16px;border-radius:10px;text-decoration:none;font-weight:500">${esc(t.link.text)}</a></div>` : "") + (pw ? `<div class="block pw"><h3>${esc(pw.title)}</h3>
     ${pw.picks.map(k => `<div class="pw-pick"><span class="w">${esc(k.when)}</span><span class="p">${esc(k.power)}</span><span class="y">${esc(k.why)}</span><span class="a">${esc(k.alt)}</span></div>`).join("")}
     <ul class="pw-facts">${pw.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
-    <p class="sh-skip" style="margin:12px 0 0">${link(pw.source, "Powers on the wiki")}</p></div>` : "";
+    <p class="sh-skip" style="margin:12px 0 0">${link(pw.source, "Powers on the wiki")}</p></div>` : "");
   let lastGroup = null;
   list.innerHTML = items.map(it => {
     const grp = it.group && it.group !== lastGroup ? `<div class="grp">${esc(it.group)}</div>` : "";

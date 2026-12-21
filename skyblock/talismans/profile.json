@@ -1,0 +1,70 @@
+{
+ "name": "tryxce_",
+ "level": 18,
+ "skills": {
+  "Mining": 25,
+  "Combat": 14,
+  "Farming": 9,
+  "Foraging": 0,
+  "Fishing": 0,
+  "Enchanting": 12,
+  "Alchemy": 0,
+  "Taming": 21,
+  "Carpentry": 16,
+  "Runecrafting": 2,
+  "Social": 0,
+  "Hunting": 0
+ },
+ "slayers": {
+  "Zombie": 0,
+  "Spider": 0,
+  "Wolf": 0,
+  "Enderman": 0,
+  "Blaze": 0,
+  "Vampire": 0
+ },
+ "hotm": 4,
+ "catacombs": 0,
+ "coins": 1800000,
+ "coinsPerHour": 300000,
+ "extraSlots": 0,
+ "rates": {},
+ "done": {
+  "other:Breaking Power 4": 1,
+  "other:Breaking Power 5": 1
+ },
+ "stock": {},
+ "coll": {
+  "Iron Ingot": 6701,
+  "Gold Ingot": 13689,
+  "Obsidian": 1920,
+  "Redstone Dust": 27955,
+  "Mithril": 89323,
+  "Coal": 16091,
+  "Diamond": 10453,
+  "Cobblestone": 166287,
+  "Emerald": 732,
+  "Lapis Lazuli": 21133,
+  "Copper Ingot": 304,
+  "Gemstone": 1800,
+  "Umber": 0,
+  "Tungsten": 0,
+  "Glacite": 0,
+  "Nether Quartz": 0,
+  "Ice": 0,
+  "Bone": 3,
+  "Blaze Rod": 0,
+  "String": 3,
+  "Ender Pearl": 842,
+  "Magma Cream": 0,
+  "Rotten Flesh": 127,
+  "Spider Eye": 2
+ },
+ "owned": {
+  "HASTE_ARTIFACT": 1,
+  "MINE_TALISMAN": 1,
+  "PERSONAL_COMPACTOR_MINING_4000": 1,
+  "COIN_TALISMAN": 1,
+  "SMELTING_TALISMAN": 1
+ }
+}
