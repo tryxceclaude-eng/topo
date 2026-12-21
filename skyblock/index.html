@@ -99,6 +99,9 @@
   .dl dt{color:var(--t3)} .dl dd{margin:0;color:var(--t1)}
   .dl dd.note{color:var(--t2)}
   .src{margin-top:12px;font-size:12px;color:var(--t3);display:flex;gap:12px}
+  .grp{padding:16px 16px 8px;font-size:13px;font-weight:500;color:var(--t2);background:var(--deep)}
+  .item + .grp,.grp + .item{border-top:1px solid var(--line)}
+  .after{margin:16px 0 0;color:var(--t3);font-size:13px}
   .empty{padding:32px;text-align:center;color:var(--t3)}
 
   /* Plan and info blocks */
@@ -166,6 +169,7 @@
       <input class="search" id="q" type="search" placeholder="Search" aria-label="Search items">
     </div>
     <div class="list" id="list"></div>
+    <p class="after" id="after"></p>
   </section>
   <section class="view hidden" id="otherView"></section>
   <footer id="foot"></footer>
@@ -262,11 +266,15 @@ function renderTier(){
   });
   const list = document.getElementById("list");
   if (!items.length) { list.innerHTML = `<div class="empty">Nothing matches</div>`; return; }
+  document.getElementById("after").textContent = t.notNeeded || "";
+  let lastGroup = null;
   list.innerHTML = items.map(it => {
+    const grp = it.group && it.group !== lastGroup ? `<div class="grp">${esc(it.group)}</div>` : "";
+    lastGroup = it.group || lastGroup;
     const id = idOf(t.id, it), ticked = !!done[id], got = isGot(t.id, it), open = openId === id;
     const rows = [["Does", it.stats], ["Get it", it.howToGet], ["Needs", it.requirements], ["Note", it.statusNote]]
       .filter(r => r[1]).map(([k, v]) => `<dt>${k}</dt><dd class="${k === "Note" ? "note" : ""}">${esc(v)}</dd>`).join("");
-    return `<div class="item ${got ? "done" : ""} ${open ? "open" : ""}" data-id="${esc(id)}">
+    return grp + `<div class="item ${got ? "done" : ""} ${open ? "open" : ""}" data-id="${esc(id)}">
       <div class="head" role="button" tabindex="0" aria-expanded="${open}">
         <span class="pr">${String(it.priority || "").padStart(2, "0")}</span>
         ${facet(it.status)}
