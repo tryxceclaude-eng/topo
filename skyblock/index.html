@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nucleus Gear Plan · tryxce_</title>
+<style>
+  :root{
+    --bg:#0f1115;--panel:#171a21;--panel2:#1e222b;--line:#2a2f3a;--text:#e7e9ee;--dim:#9aa3b2;
+    --have:#3fbf6f;--now:#e0b341;--blocked:#e05656;--accent:#7aa2ff;--purple:#b47cff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  a{color:var(--accent)}
+  header{padding:22px 20px 10px;max-width:1100px;margin:auto}
+  h1{margin:0;font-size:24px}
+  .sub{color:var(--dim);font-size:13px;margin-top:4px}
+  main{max-width:1100px;margin:auto;padding:0 20px 60px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:14px 0}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+  .stat b{display:block;font-size:17px}
+  .stat span{color:var(--dim);font-size:12px}
+  .progress{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0 16px}
+  .bar{height:10px;background:var(--panel2);border-radius:6px;overflow:hidden;margin-top:6px}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--have),var(--accent));width:0;transition:width .3s}
+  nav.tabs{display:flex;gap:6px;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5;border-bottom:1px solid var(--line)}
+  nav.tabs button{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:14px}
+  nav.tabs button.on{background:var(--accent);color:#0b0d12;border-color:var(--accent);font-weight:600}
+  .filters{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+  .filters button{background:transparent;color:var(--dim);border:1px solid var(--line);border-radius:8px;padding:5px 10px;cursor:pointer;font-size:13px}
+  .filters button.on{color:var(--text);border-color:var(--accent)}
+  .filters input{flex:1;min-width:160px;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 10px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+  .card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+  .card.have{border-left-color:var(--have)} .card.can_get_now{border-left-color:var(--now)} .card.blocked{border-left-color:var(--blocked)}
+  .card.done{opacity:.55}
+  .row{display:flex;align-items:center;gap:8px;justify-content:space-between}
+  .slot{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
+  .name{font-weight:700;font-size:16px}
+  .chip{font-size:11px;padding:2px 8px;border-radius:999px;white-space:nowrap;font-weight:600}
+  .chip.have{background:rgba(63,191,111,.15);color:var(--have)}
+  .chip.can_get_now{background:rgba(224,179,65,.15);color:var(--now)}
+  .chip.blocked{background:rgba(224,86,86,.15);color:var(--blocked)}
+  .kv{font-size:13.5px} .kv b{color:var(--dim);font-weight:600}
+  .note{font-size:13px;color:var(--dim)}
+  .foot{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--dim);margin-top:auto;padding-top:4px;border-top:1px dashed var(--line)}
+  .foot label{cursor:pointer;display:flex;gap:6px;align-items:center;color:var(--text)}
+  .prio{font-size:12px;color:var(--purple);font-weight:700}
+  .unv{color:var(--now)}
+  section.block{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+  section.block h2{margin:0 0 10px;font-size:17px}
+  ol,ul{margin:0;padding-left:20px} li{margin:4px 0}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--dim);font-weight:600;font-size:12px;text-transform:uppercase}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:720px){.two{grid-template-columns:1fr}}
+  .hidden{display:none}
+  .empty{color:var(--dim);padding:20px;text-align:center}
+  .err{background:#3a1d1d;border:1px solid var(--blocked);padding:12px;border-radius:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Crystal Nucleus Gear Plan</h1>
+  <div class="sub" id="sub">Loading…</div>
+</header>
+<main>
+  <div class="stats" id="stats"></div>
+  <div class="progress">
+    <div class="row"><span>Your checklist</span><span id="progTxt">0 / 0</span></div>
+    <div class="bar"><i id="progBar"></i></div>
+  </div>
+
+  <nav class="tabs" id="tabs"></nav>
+
+  <div id="tierView">
+    <div class="filters" id="filters">
+      <button data-f="all" class="on">All</button>
+      <button data-f="have">Have</button>
+      <button data-f="can_get_now">Can get now</button>
+      <button data-f="blocked">Blocked</button>
+      <button data-f="todo">Not ticked</button>
+      <input id="q" placeholder="Search items, slots, requirements…">
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <div id="planView" class="hidden"></div>
+</main>
+
+<script>
+const STATUS = {have:"Have", can_get_now:"Can get now", blocked:"Blocked"};
+const KEY = "nucleus-plan-done-v1";
+let DATA = null, tab = null, filter = "all", query = "";
+let done = {};
+try { done = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) { done = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch(e) {} };
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const idOf = (t, it) => t + "::" + it.name;
+
+function link(url, text){ return url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text || "source")}</a>` : ""; }
+
+function renderHeader(){
+  const p = DATA.profile || {};
+  document.getElementById("sub").innerHTML =
+    `${esc(p.ign || "")} ${p.profile ? "· " + esc(p.profile) : ""} ${p.mode ? "· " + esc(p.mode) : ""} · data updated ${esc(DATA.updated || "")}`;
+  const stats = (p.stats || []);
+  document.getElementById("stats").innerHTML = stats.map(s => `<div class="stat"><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join("");
+}
+
+function renderTabs(){
+  const tabs = DATA.tiers.map(t => ({id:t.id, name:t.name})).concat([{id:"plan", name:"Plan & HOTM"}, {id:"info", name:"Sources & notes"}]);
+  if (!tab) tab = tabs[0].id;
+  document.getElementById("tabs").innerHTML = tabs.map(t => `<button data-t="${t.id}" class="${t.id===tab?"on":""}">${esc(t.name)}</button>`).join("");
+  document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { tab = b.dataset.t; render(); window.scrollTo({top: document.getElementById("tabs").offsetTop - 4, behavior:"smooth"}); });
+}
+
+function updateProgress(){
+  let total = 0, n = 0;
+  DATA.tiers.forEach(t => t.items.forEach(it => { total++; if (done[idOf(t.id,it)] || it.status === "have") n++; }));
+  document.getElementById("progTxt").textContent = `${n} / ${total} items (have or ticked)`;
+  document.getElementById("progBar").style.width = total ? (100*n/total) + "%" : "0";
+}
+
+function renderTier(){
+  const t = DATA.tiers.find(x => x.id === tab);
+  const q = query.toLowerCase();
+  const items = [...t.items].sort((a,b) => (a.priority||99) - (b.priority||99)).filter(it => {
+    const isDone = !!done[idOf(t.id,it)];
+    if (filter === "todo" && (isDone || it.status === "have")) return false;
+    if (["have","can_get_now","blocked"].includes(filter) && it.status !== filter) return false;
+    if (q && !JSON.stringify(it).toLowerCase().includes(q)) return false;
+    return true;
+  });
+  const grid = document.getElementById("grid");
+  if (!items.length) { grid.innerHTML = `<div class="empty">Nothing matches.</div>`; return; }
+  grid.innerHTML = (t.intro ? `<div class="note" style="grid-column:1/-1">${esc(t.intro)}</div>` : "") + items.map(it => {
+    const id = idOf(t.id,it), isDone = !!done[id];
+    return `<div class="card ${esc(it.status)} ${isDone?"done":""}">
+      <div class="row"><span class="slot">${esc(it.slot)}</span><span class="chip ${esc(it.status)}">${STATUS[it.status]||esc(it.status)}</span></div>
+      <div class="row"><span class="name">${esc(it.name)}</span>${it.priority?`<span class="prio">#${esc(it.priority)}</span>`:""}</div>
+      ${it.stats?`<div class="kv"><b>Does:</b> ${esc(it.stats)}</div>`:""}
+      ${it.howToGet?`<div class="kv"><b>Get it:</b> ${esc(it.howToGet)}</div>`:""}
+      ${it.requirements?`<div class="kv"><b>Needs:</b> ${esc(it.requirements)}</div>`:""}
+      ${it.statusNote?`<div class="note">${esc(it.statusNote)}</div>`:""}
+      <div class="foot">
+        <span>${it.verified===false?'<span class="unv">unverified</span> · ':""}${link(it.source,"wiki")}</span>
+        <label><input type="checkbox" data-id="${esc(id)}" ${isDone?"checked":""}> got it</label>
+      </div>
+    </div>`;
+  }).join("");
+  grid.querySelectorAll("input[type=checkbox]").forEach(cb => cb.onchange = () => {
+    if (cb.checked) done[cb.dataset.id] = 1; else delete done[cb.dataset.id];
+    save(); updateProgress(); renderTier();
+  });
+}
+
+function renderPlan(){
+  const h = DATA.hotm || {}, m = DATA.money || {};
+  const crystals = [...(DATA.crystals||[])].sort((a,b)=>(a.order||9)-(b.order||9));
+  return `
+  <section class="block"><h2>Next actions</h2><ol>${(DATA.nextActions||[]).map(a=>`<li>${esc(a)}</li>`).join("")}</ol></section>
+  <section class="block"><h2>Crystal order for your first runs</h2>
+    <table><tr><th>#</th><th>Crystal</th><th>How</th><th>For you</th></tr>
+    ${crystals.map(c=>`<tr><td>${esc(c.order)}</td><td><b>${esc(c.name)}</b></td><td>${esc(c.how)}</td><td>${esc(c.difficultyForHim)}</td></tr>`).join("")}</table>
+  </section>
+  <section class="block"><h2>Where to spend Mithril Powder</h2>
+    ${h.notes?`<p class="note">${esc(h.notes)}</p>`:""}
+    <table><tr><th>Perk</th><th>Levels</th><th>Why</th></tr>
+    ${(h.spendMithril||[]).map(p=>`<tr><td><b>${esc(p.perk)}</b>${p.verified===false?' <span class="unv">(unverified)</span>':""}</td><td>${esc(p.levels)}</td><td>${esc(p.why)}</td></tr>`).join("")}</table>
+  </section>
+  <div class="two">
+    <section class="block"><h2>Buy with your coins</h2><table>${(m.buy||[]).map(b=>`<tr><td>${esc(b.item)}</td><td>${esc(b.cost)}</td></tr>`).join("")}</table></section>
+    <section class="block"><h2>Keep in reserve</h2><table>${(m.reserve||[]).map(b=>`<tr><td>${esc(b.item)}</td><td>${esc(b.cost)}</td></tr>`).join("")}</table></section>
+  </div>`;
+}
+
+function renderInfo(){
+  return `
+  <section class="block"><h2>Don't follow old guides</h2>
+    <table><tr><th>Old guides say</th><th>Now</th><th>When</th></tr>
+    ${(DATA.oldGuides||[]).map(o=>`<tr><td>${esc(o.old)}</td><td>${esc(o.now)}</td><td>${esc(o.date)}</td></tr>`).join("")}</table>
+  </section>
+  <section class="block"><h2>Still to check in game</h2><ul>${(DATA.missingInfo||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>
+  <section class="block"><h2>Sources and reliability</h2><ul>${(DATA.sources||[]).map(s=>`<li>${link(s.url,s.url)} — ${esc(s.reliability)}</li>`).join("")}</ul></section>
+  <p class="note">Ticks are saved in this browser only. To update the plan, edit <code>skyblock/data.json</code> in the repo.</p>`;
+}
+
+function render(){
+  renderTabs();
+  const isTier = DATA.tiers.some(t => t.id === tab);
+  document.getElementById("tierView").classList.toggle("hidden", !isTier);
+  const pv = document.getElementById("planView");
+  pv.classList.toggle("hidden", isTier);
+  if (isTier) renderTier(); else pv.innerHTML = tab === "plan" ? renderPlan() : renderInfo();
+  updateProgress();
+}
+
+document.querySelectorAll("#filters button").forEach(b => b.onclick = () => {
+  filter = b.dataset.f;
+  document.querySelectorAll("#filters button").forEach(x => x.classList.toggle("on", x === b));
+  renderTier();
+});
+document.getElementById("q").oninput = e => { query = e.target.value; renderTier(); };
+
+fetch("data.json?v=" + Date.now()).then(r => r.json()).then(d => { DATA = d; renderHeader(); render(); })
+  .catch(e => { document.querySelector("main").innerHTML = `<div class="err">Couldn't load data.json: ${esc(e.message)}</div>`; });
+</script>
+</body>
+</html>

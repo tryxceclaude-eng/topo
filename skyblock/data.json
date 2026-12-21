@@ -1,0 +1,788 @@
+{
+ "updated": "2026-12-21",
+ "profile": {
+  "ign": "tryxce_",
+  "profile": "Raspberry",
+  "mode": "Ironman (no AH, no Bazaar, no trading)",
+  "skyblockLevel": 18,
+  "bank": "1.8M",
+  "purse": 10,
+  "networth": "~10.5M",
+  "fairySouls": "3/295",
+  "skills": {
+   "mining": 25,
+   "combat": 14,
+   "enchanting": 12,
+   "taming": 21,
+   "carpentry": 16,
+   "farming": 9,
+   "runecrafting": 2,
+   "alchemy": 0,
+   "foraging": 0,
+   "fishing": 0
+  },
+  "hotm": {
+   "tier": 4,
+   "tokens": "7/7",
+   "mithrilPowder": 883402,
+   "gemstonePowder": 384,
+   "glacitePowder": 0,
+   "ability": "Pickobulus"
+  },
+  "commissions": {
+   "done": 280,
+   "milestoneShown": 2
+  },
+  "nucleusRuns": 0,
+  "armor": "Mineral (equipped), Glacite (wardrobe)",
+  "equipment": "Speckled set (+80 Mining Speed, +20 Mining Fortune)",
+  "tool": "Excellent Mithril Pickaxe, BP5",
+  "weapons": [
+   "Rogue Sword",
+   "Sharp Fancy Sword (Bejeweled Blade: +150% damage on Mining Islands)"
+  ],
+  "pet": "Legendary Silverfish lvl 9",
+  "accessories": "5 (+25 Mining Speed total)",
+  "slayers": "none",
+  "stats": [
+   {
+    "label": "SkyBlock level",
+    "value": 18
+   },
+   {
+    "label": "Mining",
+    "value": 25
+   },
+   {
+    "label": "Combat",
+    "value": 14
+   },
+   {
+    "label": "HOTM tier",
+    "value": 4
+   },
+   {
+    "label": "Mithril Powder",
+    "value": "883,402"
+   },
+   {
+    "label": "Gemstone Powder",
+    "value": 384
+   },
+   {
+    "label": "Bank",
+    "value": "1.8M"
+   },
+   {
+    "label": "Nucleus runs",
+    "value": 0
+   },
+   {
+    "label": "Commissions",
+    "value": 280
+   },
+   {
+    "label": "Slayers",
+    "value": "none"
+   }
+  ]
+ },
+ "tiers": [
+  {
+   "id": "minimum",
+   "name": "Minimum",
+   "items": [
+    {
+     "slot": "Mining tool",
+     "name": "Mithril Pickaxe (Excellent)",
+     "stats": "BP5, +418 Mining Speed, +37 Mining Fortune, Pickobulus",
+     "howToGet": "Already owned",
+     "requirements": "Hard Stone needs BP4 and Titanium BP5, so it covers Hard Stone and chest spawns. Ruby needs BP6; Amber, Amethyst, Jade and Sapphire need BP7; Topaz BP8",
+     "status": "have",
+     "statusNote": "Enough for nucleus runs (no crystal needs gem mining). It cannot mine any gemstone, so skip Gemstone Collector commissions.",
+     "priority": 1,
+     "verified": true,
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Breaking_Power"
+    },
+    {
+     "slot": "Mining armor",
+     "name": "Glacite Armor",
+     "stats": "415 Defense, 30 True Defense, +50 Speed, +40 Mining Speed, +20 Mining Fortune; Expert Miner: +2 Mining Speed per Mining level (+50 at Mining 25, cap +120)",
+     "howToGet": "Already in wardrobe (drops from Glacite Walkers)",
+     "requirements": "none",
+     "status": "have",
+     "statusNote": "Wear this in the Hollows instead of Mineral. Mineral's 100 Block Fortune and Mining Spread matter little for crystals.",
+     "priority": 2,
+     "verified": true,
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Glacite_Armor"
+    },
+    {
+     "slot": "Combat/survival armor",
+     "name": "Golem Armor (0.28 rework)",
+     "stats": "+205 Health, +250 Defense; full set Absolute Tank: knockback immunity",
+     "howToGet": "Craft: 24 Enchanted Iron Ingots total (5/8/7/4) = 3,840 Iron",
+     "requirements": "Iron Ingot IV (you have VI)",
+     "status": "can_get_now",
+     "statusNote": "Needs 3,840 Iron in inventory or sacks. Swap in for Bal (knockback and fireballs) and Automatons (750 damage).",
+     "priority": 3,
+     "verified": true,
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Golem_Armor"
+    },
+    {
+     "slot": "Weapon",
+     "name": "Sharp Fancy Sword",
+     "stats": "20 Damage, Bejeweled Blade +150% damage on Mining Islands, Critical V, First Strike IV, Sharpness V",
+     "howToGet": "Already owned",
+     "requirements": "Gold Ingot III",
+     "status": "have",
+     "statusNote": "Fine for Goblins, Sludges and Bal. Bal is Shielded (200 hits, 1 damage per hit), so damage does not matter there. Too weak for Automatons (15k-20k HP).",
+     "priority": 4,
+     "verified": true,
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Fancy_Sword"
+    },
+    {
+     "slot": "Movement",
+     "name": "Rogue Sword + Mine Affinity Talisman",
+     "stats": "Rogue: Speed Boost (50 mana). Mine Affinity: +25 Speed on public Mining Islands, Accessory Power +3",
+     "howToGet": "Mine Affinity: craft 1 Enchanted Cobblestone + 4 Enchanted Coal (no longer sold by Combat Merchant since 0.28)",
+     "requirements": "Coal III (you have VII)",
+     "status": "can_get_now",
+     "statusNote": "About 160 Cobblestone + 640 Coal. AOTE is far off (see Later).",
+     "priority": 5,
+     "verified": true,
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Mine_Affinity_Talisman"
+    },
+    {
+     "slot": "Healing / Heat",
+     "name": "Water Bottles + retreat",
+     "stats": "A Water Bottle or Potion removes 10 Heat; standing in water removes 5 Heat per second. Fire at +90 Heat, True Damage at +100",
+     "howToGet": "Vanilla brewing (glass bottle + water)",
+     "requirements": "none",
+     "status": "can_get_now",
+     "statusNote": "You have no heal item now. All heal items are Vitality-based and the craftable ones need slayers. Water ends King's Scent, so don't drink or touch water during Amber.",
+     "priority": 6,
+     "verified": true,
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Heat"
+    },
+    {
+     "slot": "Accessory",
+     "name": "King Talisman",
+     "stats": "Commissions give +10 HOTM XP; Accessory Power +3",
+     "howToGet": "Free: talk to all 7 Kings in the Dwarven Mines while each is active (the King changes every SkyBlock day, about 20 min). Rusty sells it for 500,000 coins: do not buy it.",
+     "requirements": "none",
+     "status": "can_get_now",
+     "statusNote": "Talk to the King every time you pass the Royal Palace.",
+     "priority": 7,
+     "verified": true,
+     "source": "https://hypixelskyblock.minecraft.wiki/w/King_Talisman"
+    },
+    {
+     "slot": "Equipment",
+     "name": "Speckled Equipment (4 pieces)",
+     "stats": "Per piece +20 Mining Speed, +5 Mining Fortune; set total +80 / +20",
+     "howToGet": "Already owned",
+     "requirements": "Diamond II",
+     "status": "have",
+     "statusNote": "Keep it. Each piece is the base for Mithril Equipment, then Titanium Equipment.",
+     "priority": 8,
+     "verified": true,
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Speckled_Equipment"
+    },
+    {
+     "slot": "Pet",
+     "name": "Legendary Silverfish",
+     "stats": "Per level: +1 Defense, +0.2 Mining Fortune; Legendary: Mining Wisdom, Magnetic, Dexterity (+1.5 Mining Speed per level + Haste). Perk order swapped in 0.28",
+     "howToGet": "Already owned",
+     "requirements": "none",
+     "status": "have",
+     "statusNote": "Level 9 is weak. Check whether your lvl 94 pet is better. Don't level the Mithril Golem for the Hollows.",
+     "priority": 9,
+     "verified": true,
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Silverfish_Pet"
+    },
+    {
+     "slot": "Access",
+     "name": "Crystal Hollows Pass",
+     "stats": "6 hours of access",
+     "howToGet": "Gwendolyn, 10,000 coins",
+     "requirements": "Mining XII, HOTM IV",
+     "status": "have",
+     "statusNote": "Permanent access needs Dulin (Glacite Tunnels, HOTM 7). Until then, budget 10k per session.",
+     "priority": 10,
+     "verified": true,
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Crystal_Hollows"
+    }
+   ],
+   "intro": "Minimum: start nucleus runs this week"
+  },
+  {
+   "id": "recommended",
+   "name": "Recommended",
+   "items": [
+    {
+     "slot": "Weapon",
+     "name": "Raider Sword (formerly Raider Axe)",
+     "stats": "+80 Damage (max +115), +50 Strength (max +150); +20 coins per kill; +1 Damage per 500 kills",
+     "howToGet": "Buy from the Viking NPC (Joyful/Melancholic Viking, The Park) for 130,000 coins",
+     "requirements": "none listed",
+     "status": "can_get_now",
+     "statusNote": "Roughly 2x the Fancy Sword even with Bejeweled Blade ((5+80)x1.5 vs (5+20)x2.5). Enchant it at the table. Main use: Automatons for Sapphire.",
+     "priority": 1,
+     "verified": true,
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Raider_Sword"
+    },
+    {
+     "slot": "Healing",
+     "name": "Wand of Healing",
+     "stats": "Small Heal: 60 HP/s for 5 s, costs 25 Vitality (base Vitality 100, regenerates 5%/s), 1 s cooldown",
+     "howToGet": "Craft: Stick + 16 Revenant Flesh. Revenant Horror T1 costs 2,000 coins (drops 1-2 flesh); T2 costs 7,500 coins (drops 4-8 flesh, needs Combat V and a T1 kill)",
+     "requirements": "Zombie Slayer I",
+     "status": "blocked",
+     "statusNote": "Blocked: no slayers. About 1 T1 + 2-3 T2 kills (~25k coins), one evening. T2: 20k HP, 25 dps.",
+     "priority": 2,
+     "verified": true,
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Wand_of_Healing"
+    },
+    {
+     "slot": "Accessory",
+     "name": "Haste Talisman -> Haste Ring -> Haste Artifact",
+     "stats": "Artifact: +25 Mining Speed, permanent Haste III, Epic (Accessory Power 12). Ring: +10 Mining Speed, Haste II",
+     "howToGet": "Ring = Haste Talisman + 128 Enchanted Cobblestone; Artifact = Ring + 256 Enchanted Cobblestone",
+     "requirements": "Ring Cobblestone VI, Artifact Cobblestone VIII (0.28 patch notes; one wiki page still says IX). You have IX",
+     "status": "can_get_now",
+     "statusNote": "Your +25 Mining Speed from accessories may already be this. Check your bag first.",
+     "priority": 3,
+     "verified": true,
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Haste_Ring"
+    },
+    {
+     "slot": "Accessory",
+     "name": "Titanium Talisman",
+     "stats": "+15 Mining Speed, Uncommon (Accessory Power 5)",
+     "howToGet": "Forge: 2 Refined Titanium (10,240 Titanium), 14 h",
+     "requirements": "HOTM II",
+     "status": "can_get_now",
+     "statusNote": "Only if you have the Titanium. Later: Titanium Ring (HOTM III, +6 Refined Titanium, 20 h).",
+     "priority": 4,
+     "verified": true,
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Titanium_Talisman"
+    },
+    {
+     "slot": "Accessory",
+     "name": "Scavenger Talisman",
+     "stats": "Mobs drop +0.5 coins per mob level; Accessory Power 3",
+     "howToGet": "Craft: Golden Sword + 16 Enchanted Gold (2,560 Gold). Combat Merchant no longer sells it (0.28)",
+     "requirements": "Gold Ingot V (you have VII)",
+     "status": "can_get_now",
+     "statusNote": "Cheap Accessory Power and coins.",
+     "priority": 5,
+     "verified": true,
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Scavenger_Talisman"
+    },
+    {
+     "slot": "Accessory",
+     "name": "Experience Ring (new in 0.28)",
+     "stats": "+10% XP orbs; Rare (Accessory Power 8)",
+     "howToGet": "Craft: 72 Enchanted Lapis Lazuli (11,520 Lapis)",
+     "requirements": "Lapis Lazuli V (you have V)",
+     "status": "can_get_now",
+     "statusNote": "Only if you have the Lapis.",
+     "priority": 6,
+     "verified": true,
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Experience_Ring"
+    },
+    {
+     "slot": "Equipment",
+     "name": "Titanium Equipment (Necklace/Cloak/Belt/Gauntlet)",
+     "stats": "Per piece +30 Mining Speed, +10 Mining Fortune (set +120 / +40). The True Dwarf set bonus works only in the Dwarven Mines",
+     "howToGet": "Step 1 Forge: Speckled piece + 3 Enchanted Mithril (480 Mithril) -> Mithril piece (HOTM II, 1 h). Step 2 Forge: Mithril piece + 1 Refined Titanium (2,560 Titanium) + 16 Refined Mineral -> Titanium piece (HOTM III, 4.5 h)",
+     "requirements": "HOTM III (you have IV)",
+     "status": "can_get_now",
+     "statusNote": "Mithril Equipment by itself is a sidegrade. Only do it on the way to Titanium. Total for 4 pieces: 1,920 Mithril, 10,240 Titanium, 64 Refined Mineral.",
+     "priority": 7,
+     "verified": true,
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Titanium_Necklace"
+    },
+    {
+     "slot": "Potions",
+     "name": "Haste and Spelunker potions",
+     "stats": "Haste: +50/100/150/200 Mining Speed (I-IV). Spelunker: +5/10/15/20 Mining Fortune. Base 3:00; Enchanted Redstone Lamp adds +16:00 and +3 levels",
+     "howToGet": "Brew: Awkward Potion + Coal (Haste; 0.28 removed the Coal collection requirement) or + Mithril (Spelunker); then Enchanted Redstone Lamp",
+     "requirements": "Spelunker: Mithril III (you have V)",
+     "status": "can_get_now",
+     "statusNote": "You have Redstone VII for lamps. Unverified: the Nether Wart source (the Alchemist NPC should sell it) and the Enchanted Redstone Lamp collection tier.",
+     "priority": 8,
+     "verified": true,
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Haste_Potion"
+    },
+    {
+     "slot": "Mining tool",
+     "name": "Ruby Drill TX-15",
+     "stats": "BP7 (everything except Topaz/Jasper), 150 Mining Speed +800 on gemstones, +60 Gemstone Fortune, 0.5 Pristine, +5% Gemstone Powder, 3,000 fuel",
+     "howToGet": "Forge (4 h): 6 Fine Ruby + Fuel Canister (2 Enchanted Coal Blocks = 51,200 Coal, 10 h) + Drill Motor (10 Treasurite + Enchanted Iron Block + 3 Enchanted Redstone Blocks + Golden Plate + 5 Glacite Jewel, 30 h). Golden Plate = Refined Diamond (51,200 Diamond) + 2 Enchanted Gold Blocks (51,200 Gold) + 5 Glacite Jewel",
+     "requirements": "HOTM IV",
+     "status": "blocked",
+     "statusNote": "Blocked by materials: 10 Glacite Jewels (Glacite Walkers in the Dwarven Mines, 1% each), 10 Treasurite (1% from Mithril Deposits mobs, ~3% from Mithril Deposits chests), 6 Fine Ruby (each nucleus gives 1 Fine of each Hollows gem), plus about 51k each of Coal, Diamond and Gold. Skip the Mithril Drill: it also needs a Drill Motor.",
+     "priority": 9,
+     "verified": true,
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Ruby_Drill_TX-15"
+    },
+    {
+     "slot": "Weapon",
+     "name": "Golem Sword (0.28 rework)",
+     "stats": "+125 Damage, +125 Strength; Hunker Down: 100 Absorption (200 with full Golem Armor) for 30 s, 10 Vitality, 60 s cooldown",
+     "howToGet": "Craft: Stick + 2 Enchanted Iron Blocks (51,200 Iron)",
+     "requirements": "Iron Ingot VII = 10,000 (you have ~6,700)",
+     "status": "blocked",
+     "statusNote": "Blocked: needs ~3,300 more Iron collection plus 51,200 Iron. Best ironman weapon upgrade for the Hollows. Pairs with Golem Armor.",
+     "priority": 10,
+     "verified": true,
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Golem_Sword"
+    },
+    {
+     "slot": "Reforge",
+     "name": "Basic reforges (pickaxe/armor)",
+     "stats": "Random basic reforge; 500 coins each",
+     "howToGet": "Blacksmith / reforge menu",
+     "requirements": "Mining V since 0.28 (you have 25)",
+     "status": "can_get_now",
+     "statusNote": "Reroll the armor you actually wear. Reforge-stone costs now depend on stone rarity (Jaded/Fleet are a flat 250k).",
+     "priority": 11,
+     "verified": false,
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Reforging"
+    }
+   ],
+   "intro": "Recommended: comfortable nucleus runs"
+  },
+  {
+   "id": "later",
+   "name": "Later mining",
+   "items": [
+    {
+     "slot": "Pet",
+     "name": "Mole Pet (Legendary)",
+     "stats": "Lv100: +100 Intelligence, +150 Mining Speed, Archaeologist (Scavenged Items up to +25%, helps Jade), Magnetic Nose (Magic Find on Automatons), Nucleic Veins (up to 100% chance of +1 nucleus drop)",
+     "howToGet": "Forge: 1 Claw Fossil + 300,000 coins, 3 days",
+     "requirements": "HOTM IV",
+     "status": "blocked",
+     "statusNote": "Blocked: Claw Fossil. On ironman the only source is the nucleus loot (~0.16% per roll, about 1 per ~37 runs). It was removed from the Fossil Excavator in 0.24.5 (May 2026); the Bazaar is off-limits.",
+     "priority": 1,
+     "verified": true,
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Mole_Pet"
+    },
+    {
+     "slot": "Mining tool",
+     "name": "Gemstone Drill LT-522",
+     "stats": "BP8 (Topaz), 300 Mining Speed +800 on gems, +80 Gemstone Fortune, 1 Pristine, +10% Gemstone Powder",
+     "howToGet": "Forge (30 s): Ruby Drill TX-15 + 3 Gemstone Mixture (each: Fine Jade/Amber/Amethyst/Sapphire + 320 Sludge Juice, 4 h)",
+     "requirements": "HOTM IV",
+     "status": "blocked",
+     "statusNote": "Blocked: Ruby Drill first, plus 960 Sludge Juice.",
+     "priority": 2,
+     "verified": true,
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Gemstone_Drill_LT-522"
+    },
+    {
+     "slot": "Mining tool",
+     "name": "Topaz Drill KGR-12",
+     "stats": "BP9 (Jasper and Glacite-tier blocks), 450 Mining Speed +800 on gems, +100 Gemstone Fortune",
+     "howToGet": "Forge (30 s): Gemstone Drill + 1 Flawless Topaz + 3 Gemstone Mixture + 8 Magma Core",
+     "requirements": "HOTM V",
+     "status": "blocked",
+     "statusNote": "Blocked: HOTM 5 (60,000 HOTM XP above tier 4) and Gemstone Drill.",
+     "priority": 3,
+     "verified": true,
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Gemstone_Drill_LT-522"
+    },
+    {
+     "slot": "Equipment",
+     "name": "Gemstone Equipment (Amber Necklace, Sapphire Cloak, Jade Belt, Amethyst Gauntlet)",
+     "stats": "Amber Necklace: +30 Mining Speed, +10 Mining Fortune, +25 Mining Fortune in the Crystal Hollows, +30 when mining Amber; set bonus Gemstone Gatherer",
+     "howToGet": "Forge, e.g. Amber Necklace = 32 Glossy Gemstone + 2 Flawless Amber, 1 day",
+     "requirements": "HOTM V",
+     "status": "blocked",
+     "statusNote": "Blocked: HOTM 5 and Flawless gems (1 Flawless = 1,024,000 Rough equivalent).",
+     "priority": 4,
+     "verified": true,
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Amber_Necklace"
+    },
+    {
+     "slot": "Reforge",
+     "name": "Jaded (Jaderald) on mining armor",
+     "stats": "Legendary +45 Mining Speed / +25 Mining Fortune; Mythic +60 / +30",
+     "howToGet": "Jaderald from nucleus loot (~0.47% per roll, about 1 per 13 runs; also on the Nucleus RNG meter), applied at an Anvil for a flat 250,000 coins",
+     "requirements": "Mining XXX (30); you have 25",
+     "status": "blocked",
+     "statusNote": "Blocked: Mining 30. Keep any Jaderald you get.",
+     "priority": 5,
+     "verified": true,
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Jaderald"
+    },
+    {
+     "slot": "Reforge",
+     "name": "Fleet (Diamonite) on the drill",
+     "stats": "Legendary +55 Block Fortune / +50 Mining Speed, +50 Mining Spread on blocks",
+     "howToGet": "Forge Diamonite: 3 Refined Diamond (153,600 Diamond), 6 h; apply for 250,000 coins",
+     "requirements": "Mining XV, HOTM II",
+     "status": "blocked",
+     "statusNote": "Blocked by 153,600 Diamonds. Low priority.",
+     "priority": 6,
+     "verified": true,
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Diamonite"
+    },
+    {
+     "slot": "Armor",
+     "name": "Armor of Divan",
+     "stats": "Set: 510 Health, 540 Defense, 320 Mining Speed, 120 Mining Fortune, 40 Heat Resistance; up to 5 Gemstone Chambers per piece",
+     "howToGet": "Forge each piece (24 h): Divan Fragments (4-8) + 10 Gemstone Mixture + Flawless Ruby + 80 Fine Ruby + 40 Fine each of Jade/Amber/Amethyst/Sapphire + 3,200 Sludge Juice",
+     "requirements": "HOTM VI",
+     "status": "blocked",
+     "statusNote": "Blocked: HOTM 6 and huge gem costs.",
+     "priority": 7,
+     "verified": true,
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Armor_of_Divan"
+    },
+    {
+     "slot": "Mining tool",
+     "name": "Divan's Drill",
+     "stats": "BP10, 1,800 Mining Speed, 150 Mining Fortune, 4 gem slots + 1 universal",
+     "howToGet": "Forge: Divan's Alloy (nucleus loot / Nucleus RNG meter) + 50,000,000 coins",
+     "requirements": "HOTM VII",
+     "status": "blocked",
+     "statusNote": "Endgame. 50M coins on ironman is months away.",
+     "priority": 8,
+     "verified": true,
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Divan's_Drill"
+    },
+    {
+     "slot": "Movement",
+     "name": "Aspect of the End",
+     "stats": "+100 Damage, +100 Strength; teleport 8 blocks, 50 mana",
+     "howToGet": "Craft: 32 Enchanted Eye of Ender + 1 Enchanted Diamond (raw: 10,240 Ender Pearls, 1,024 Blaze Rods, 160 Diamonds)",
+     "requirements": "Ender Pearl VIII = 25,000 (you have 842)",
+     "status": "blocked",
+     "statusNote": "Blocked: ~24,200 more Ender Pearls. Endermen now drop only 1 pearl (Nov 2026); Zealots drop 4. Enderman minions are the ironman path.",
+     "priority": 9,
+     "verified": true,
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Ender_Pearl"
+    },
+    {
+     "slot": "Mana / pet",
+     "name": "Endermite Pet",
+     "stats": "Per level +1.5 Intelligence and +0.25 Mining Fortune (0.28 added Mining Fortune); Rare+: Daily Commuter (cheaper transmission abilities)",
+     "howToGet": "Craft: 1 Enchanted Egg (144 Eggs) + 256 End Stone",
+     "requirements": "End Stone III (you have IV) and Raw Chicken V for the Enchanted Egg",
+     "status": "blocked",
+     "statusNote": "Check your Raw Chicken collection. Value is low until you have an AOTE.",
+     "priority": 10,
+     "verified": true,
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Endermite_Pet"
+    },
+    {
+     "slot": "Healing",
+     "name": "Zombie Sword",
+     "stats": "+100 Damage, +50 Strength, +50 Intelligence; Instant Heal 320 HP (64 to nearby players) for 25 Vitality",
+     "howToGet": "Craft: Stick + 2 Zombie's Heart (each 256 Enchanted Rotten Flesh = 40,960 Rotten Flesh)",
+     "requirements": "Rotten Flesh VII = 10,000 (you have 127)",
+     "status": "blocked",
+     "statusNote": "Blocked: 81,920 Rotten Flesh. A Zombie minion project.",
+     "priority": 11,
+     "verified": true,
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Zombie_Sword"
+    },
+    {
+     "slot": "Accessory",
+     "name": "Jungle Amulet",
+     "stats": "+10 Gemstone Fortune; Accessory Power 5",
+     "howToGet": "Odawa (Jungle): 4 Jungle Hearts + 500 Sludge Juice",
+     "requirements": "none listed",
+     "status": "blocked",
+     "statusNote": "Blocked: Jungle Hearts (source not confirmed here; check the wiki). Only useful once you mine gems.",
+     "priority": 12,
+     "verified": true,
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Jungle_Amulet"
+    }
+   ],
+   "intro": "Later / endgame mining"
+  }
+ ],
+ "hotm": {
+  "spendMithril": [
+   {
+    "perk": "Quick Forge (Tier 3)",
+    "levels": "to 20 (~93.8k Mithril total from 0; 30% faster forging)",
+    "why": "Mithril/Titanium equipment, Titanium Talisman, drill parts (Drill Motor 30 h, Fuel Canister 10 h) and the 3-day Mole forge all get faster",
+    "verified": true
+   },
+   {
+    "perk": "Mining Speed (Tier 1)",
+    "levels": "to ~31 (+620 Mining Speed; ~279k total). Cost per level (L+1)^3",
+    "why": "Works on every block, including Hard Stone for chest spawns and gems later",
+    "verified": true
+   },
+   {
+    "perk": "Mining Fortune (Tier 2)",
+    "levels": "to ~28 (+56 Mining Fortune; ~221k total). Cost per level (L+1)^3.05",
+    "why": "General fortune for commissions, Mithril and Titanium",
+    "verified": true
+   },
+   {
+    "perk": "Efficient Miner (Tier 3)",
+    "levels": "to ~30 (+90 Mining Spread; ~69k total). Cost per level (L+1)^2.6",
+    "why": "Cheap early levels; more blocks per swing",
+    "verified": true
+   },
+   {
+    "perk": "KEEP 150k Mithril",
+    "levels": "Core of the Mountain lvl 2 (50k: +1 Pickaxe Ability level) and lvl 3 (100k: +1 Commission slot)",
+    "why": "Unlocks at HOTM 5. Core levels 2-3 are the only other Mithril sink you can reach soon",
+    "verified": true
+   },
+   {
+    "perk": "SKIP: Titanium Insanium, Luck of the Cave",
+    "levels": "0 more",
+    "why": "Both work only in the Dwarven Mines (and Glacite Tunnels for Titanium), not in the Crystal Hollows",
+    "verified": true
+   }
+  ],
+  "notes": "Mithril Powder only buys Tier 1-3 perks and Core of the Mountain levels 2-3. Every Tier 4-7 perk (gem Mining Speed, Hard Stone Mining Spread, Gemstone Fortune, Ore Fortune, Mining Wisdom; likely Professional, Mole, Gem Lover, Old-School, Seasoned Mineman, but the wiki template hides the names) costs Gemstone Powder. You have 384. Each Crystal Hollows commission gives 1,000 Gemstone Powder and 400 HOTM XP; treasure chests give more. The plan above costs ~663k if you start from level 1; open /hotm and subtract the levels you already have. Resetting is free since Jul 2025. Perks past lvl 50 (Tier 1-2) need a Blue Cheese Goblin Omelette. HOTM 5 needs 60,000 more HOTM XP: commissions 400 (+10 with King Talisman), nucleus 800."
+ },
+ "nextActions": [
+  "Open the Commission Milestones menu (Emissary). You show 280 commissions but milestone 2; milestones 3 (100) and 4 (250) should be claimable: +400k and +800k Mining XP, a 3rd commission slot and a Travel Scroll. Check this first.",
+  "Open /hotm, note your current levels, then spend Mithril: Quick Forge 20 -> Mining Speed ~31 -> Mining Fortune ~28 -> Efficient Miner ~30. Keep 150k for Core of the Mountain. Skip Titanium Insanium and Luck of the Cave.",
+  "Craft Golem Armor (24 Enchanted Iron), Mine Affinity Talisman, Scavenger Talisman, Experience Ring and the Haste Ring/Artifact if you don't have them. Start the Titanium Talisman forge. Talk to the current King each time you pass (King Talisman).",
+  "Buy the Raider Sword (130k, Viking in The Park) and enchant it. Then run Revenant Horror T1 + 2-3x T2 for 16 Revenant Flesh and craft the Wand of Healing.",
+  "Hollows session (10k pass): Jade (Keepers -> Metal Detector) -> Amber (Goblin Egg -> King Yolkar -> den, no water) -> kill Sludges for 100 Sludge Juice -> Jungle Key -> Amethyst. Do Hollows commissions the whole time. Next session: Bal with other players, then Sapphire."
+ ],
+ "crystals": [
+  {
+   "name": "Jade (Mines of Divan)",
+   "how": "Get a Metal Detector from the Keepers of Divan, dig up the 4 Scavenged Items (Lapis Sword, Golden Hammer, Diamond Axe, Emerald Hammer), give each to its Keeper",
+   "difficultyForHim": "Easy: no real combat, just time. The Mole pet would speed it up later.",
+   "order": 1
+  },
+  {
+   "name": "Amber (Goblin Holdout)",
+   "how": "Give King Yolkar 1 Goblin Egg -> King's Scent (20 min) -> walk into the Goblin Queen's Den past the guards and take the crystal. Water in the Hollows cancels the scent",
+   "difficultyForHim": "Easy. Eggs: 2.5-5% from Weaklings, Pitfighters and Creeperlobbers (buffed Nov 2026), or Hard Stone chests in the Goblin Holdout.",
+   "order": 2
+  },
+  {
+   "name": "Amethyst (Jungle Temple)",
+   "how": "Give a Jungle Key to the Kalhuiki Door Guardian, then do the temple parkour. Key: 100 Sludge Juice at Odawa (Sludges drop 1 each, 100%, since Nov 2026) or kill the Key Guardian",
+   "difficultyForHim": "Medium: the parkour is the hard part. Skip the Key Guardian (Lv120, 250,000 HP); farming 100 Sludges is much safer.",
+   "order": 3
+  },
+  {
+   "name": "Topaz (Khazad-dum, Magma Fields)",
+   "how": "Help kill Bal (Lv263, Shielded: 200 hits at 1 damage each). Anyone who damaged Bal can claim the crystal",
+   "difficultyForHim": "Medium: your damage doesn't matter, survival does. 100 contact damage, fireballs, knockback, Fire Bats and Blazes, Heat (+0.2/tick). Wear Golem Armor (knockback immunity), bring Water Bottles, join a lobby where others are already hitting Bal.",
+   "order": 4
+  },
+  {
+   "name": "Sapphire (Lost Precursor City)",
+   "how": "Give Professor Robot all 6 Automaton Parts (Electron Transmitter, FTX 3070, Robotron Reflector, Superlite Motor, Control Switch, Synthetic Heart) or 1 Precursor Apparatus",
+   "difficultyForHim": "Hardest. Automatons: Lv67-71, 15k-20k HP, 750 damage; each part 5% per kill since Nov 2026 (~48 kills on average for all 6). Use the Raider Sword + Golem Armor, and also mine Hard Stone in the Precursor Remnants for chests that can contain parts.",
+   "order": 5
+  }
+ ],
+ "money": {
+  "buy": [
+   {
+    "item": "Raider Sword (Viking)",
+    "cost": "130,000"
+   },
+   {
+    "item": "Crystal Hollows Passes, ~10 sessions",
+    "cost": "100,000 (10k each)"
+   },
+   {
+    "item": "Revenant Horror T1 + 3x T2 (for Wand of Healing)",
+    "cost": "~25,000"
+   },
+   {
+    "item": "Basic reforges on armor/pickaxe",
+    "cost": "500 each (~5,000)"
+   },
+   {
+    "item": "Forge coin fees, potions, misc",
+    "cost": "~50,000"
+   }
+  ],
+  "reserve": [
+   {
+    "item": "Mole Pet forge (once you get a Claw Fossil)",
+    "cost": "300,000"
+   },
+   {
+    "item": "Jaded reforge on your best mining armor piece(s) after Mining 30",
+    "cost": "250,000 per piece"
+   },
+   {
+    "item": "Fleet on the drill (later)",
+    "cost": "250,000"
+   },
+   {
+    "item": "Unknown forge/NPC costs for Ruby Drill parts and Titanium gear (the wiki doesn't show forge coin fees)",
+    "cost": "~300,000"
+   },
+   {
+    "item": "Free buffer (death coin loss, passes)",
+    "cost": "~400,000"
+   }
+  ]
+ },
+ "oldGuides": [
+  {
+   "old": "Raider Axe",
+   "now": "Raider Sword (same item ID RAIDER_AXE)",
+   "date": "Jun 23 2025 (0.23)"
+  },
+  {
+   "old": "Magical Power",
+   "now": "Accessory Power",
+   "date": "Jul 22 2026 (0.26.1)"
+  },
+  {
+   "old": "Wand of Healing / Zombie Sword cost Mana",
+   "now": "Cost 25 Vitality; the Zombie Sword has no charges",
+   "date": "Jul 22 2026 (0.26.1)"
+  },
+  {
+   "old": "Fairy souls give HP/Defense/Strength at Tia",
+   "now": "10 SkyBlock XP per 5 souls + backpack slots only; 295 souls total",
+   "date": "Sep 28 2022 (0.15); total updated Dec 8 2026 (0.28)"
+  },
+  {
+   "old": "Peak of the Mountain; Fortunate; Mole perk in Tier 6",
+   "now": "Core of the Mountain; Gem Lover; Mole moved to Tier 4 and costs Gemstone Powder",
+   "date": "Sep 17 2024 (0.20.6)"
+  },
+  {
+   "old": "Claw Fossil from the Fossil Excavator",
+   "now": "Removed from the Excavator; ironman source is nucleus loot only",
+   "date": "May 6 2026 (0.24.5)"
+  },
+  {
+   "old": "Healing Talisman from 144 Lily Pads",
+   "now": "Zombie Slayer III, Undead Catalyst + 4 Revenant Viscera",
+   "date": "Dec 8 2026 (0.28)"
+  },
+  {
+   "old": "Mine Affinity / Scavenger Talisman bought from the Combat Merchant",
+   "now": "Crafted (Coal III / Gold V)",
+   "date": "Dec 8 2026 (0.28)"
+  },
+  {
+   "old": "Golem Armor: 240 Enchanted Iron, Iron VI",
+   "now": "24 Enchanted Iron, Iron IV, knockback immunity",
+   "date": "Dec 8 2026 (0.28)"
+  },
+  {
+   "old": "Reforging has no skill requirement; flat stone costs",
+   "now": "Basic reforge and all stones need Mining V; stone cost depends on rarity (Jaded/Fleet flat 250k)",
+   "date": "Oct 6 2026 (0.27.2) / Dec 8 2026 (0.28)"
+  },
+  {
+   "old": "Pet Luck",
+   "now": "Pet Growth (+1% pet XP per point)",
+   "date": "Dec 8 2026 (0.28)"
+  },
+  {
+   "old": "Automatons Lv100-150, parts 1-2%",
+   "now": "Lv67-71, parts 5%, several per kill possible",
+   "date": "Oct 6 / Nov 17 2026 (0.27.2 / 0.27.3)"
+  },
+  {
+   "old": "Bal Lv100",
+   "now": "Lv263, Shielded; pet drop now Common",
+   "date": "Oct 6 2026 (0.27.2) / Dec 8 2026"
+  },
+  {
+   "old": "Miner's Blessing +30 Magic Find",
+   "now": "+1 drop on nucleus completion",
+   "date": "Oct 15 2026"
+  },
+  {
+   "old": "Endermen drop 1-3 pearls",
+   "now": "1 pearl; Zealots 4, Bruisers 8",
+   "date": "Nov 17 2026 (0.27.3)"
+  },
+  {
+   "old": "Gold Mine / Deep Caverns / Prospecting Armor / Smelting Touch",
+   "now": "Golemforge + rebuilt Deep Caverns chapters, Prospector Armor (Common, no set bonus), Smelting Talisman",
+   "date": "Dec 8 2026 (0.28)"
+  },
+  {
+   "old": "wiki.hypixel.net and Fandom",
+   "now": "hypixelskyblock.minecraft.wiki (official wiki closed Jul 2026; Fandom is stale)",
+   "date": "Apr-Jul 2026"
+  }
+ ],
+ "missingInfo": [
+  "Purple glove in the equipment wardrobe: read its name (Mithril Gauntlet, Titanium Gauntlet or Amethyst Gauntlet would each change the plan).",
+  "The lvl 94 and lvl 33 pets: names and rarities. A lvl 94 mining or defense pet beats Silverfish lvl 9.",
+  "Current HOTM perk levels (/hotm) and HOTM XP progress to tier 5.",
+  "Which 5 accessories you have (is the +25 Mining Speed a Haste Artifact?).",
+  "Whether commission milestones 3 and 4 are claimable (280 done, milestone 2 shown).",
+  "Raw Chicken, Sugar Cane, Nether Wart and Wheat collections (Endermite, Speed Talisman at Sugar Cane II, Potion Affinity at Nether Wart III, Farming Talisman at Wheat VII).",
+  "Iron, Gold, Lapis, Titanium and Cobblestone actually in inventory or sacks (collection count is not stock).",
+  "Real HP and Defense in the stats menu, to judge Automaton fights.",
+  "Jungle Heart source, Lustrous reforge and the Treasurite/Glacite Jewel chest rates: not verified here.",
+  "0.28 patch notes say Crystal Hollows gem and Dwarven Metal methods 'are being nerfed', with no numbers yet. Recheck after the next patch."
+ ],
+ "sources": [
+  {
+   "url": "https://hypixelskyblock.minecraft.wiki/w/Heart_of_the_Mountain",
+   "reliability": "High for formulas and costs (totals match exactly). Perk names are hidden in templates, so Tier 4 names are inferred."
+  },
+  {
+   "url": "https://hypixelskyblock.minecraft.wiki/w/Gemstone_Crystals",
+   "reliability": "High"
+  },
+  {
+   "url": "https://hypixelskyblock.minecraft.wiki/w/Crystal_Nucleus",
+   "reliability": "High"
+  },
+  {
+   "url": "https://hypixelskyblock.minecraft.wiki/w/Changelog/2026/December_8",
+   "reliability": "High (wiki transcription of the 0.28 notes)"
+  },
+  {
+   "url": "https://hypixel.net/threads/hypixel-skyblock-0-28-mining-remastered-t5-wolf-slayer-revamps-to-fishing-outpost-pet-luck-clover-helmet.6179435/",
+   "reliability": "Highest (official patch notes)"
+  },
+  {
+   "url": "https://hypixelskyblock.minecraft.wiki/w/Commissions",
+   "reliability": "High, but no 2025-2026 history entries, so check milestones in game"
+  },
+  {
+   "url": "https://hypixelskyblock.minecraft.wiki/w/Mole_Pet",
+   "reliability": "High"
+  },
+  {
+   "url": "https://hypixelskyblock.minecraft.wiki/w/Claw_Fossil",
+   "reliability": "High"
+  },
+  {
+   "url": "https://hypixelskyblock.minecraft.wiki/w/Automaton",
+   "reliability": "High (updated Nov 2026)"
+  },
+  {
+   "url": "https://hypixelskyblock.minecraft.wiki/w/Bal",
+   "reliability": "Medium (page flagged possibly outdated)"
+  },
+  {
+   "url": "https://hypixelskyblock.minecraft.wiki/w/Golem_Armor",
+   "reliability": "Medium-high (flagged possibly outdated after 0.28)"
+  },
+  {
+   "url": "https://hypixelskyblock.minecraft.wiki/w/Speckled_Equipment",
+   "reliability": "Medium (new page, flagged incomplete)"
+  },
+  {
+   "url": "https://mining-guides.github.io/",
+   "reliability": "Low: stale (still mentions Mining Madness, removed in 2024)"
+  }
+ ]
+}
