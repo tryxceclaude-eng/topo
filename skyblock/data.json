@@ -189,18 +189,6 @@
      "source": "https://hypixelskyblock.minecraft.wiki/w/Speckled_Equipment"
     },
     {
-     "slot": "Pet",
-     "name": "Legendary Silverfish",
-     "stats": "Per level: +1 Defense, +0.2 Mining Fortune; Legendary: Mining Wisdom, Magnetic, Dexterity (+1.5 Mining Speed per level + Haste). Perk order swapped in 0.28",
-     "howToGet": "Already owned",
-     "requirements": "none",
-     "status": "have",
-     "statusNote": "Level 9 is weak. Check whether your lvl 94 pet is better. Don't level the Mithril Golem for the Hollows.",
-     "priority": 9,
-     "verified": true,
-     "source": "https://hypixelskyblock.minecraft.wiki/w/Silverfish_Pet"
-    },
-    {
      "slot": "Access",
      "name": "Crystal Hollows Pass",
      "stats": "6 hours of access",
@@ -211,6 +199,54 @@
      "priority": 10,
      "verified": true,
      "source": "https://hypixelskyblock.minecraft.wiki/w/Crystal_Hollows"
+    },
+    {
+     "slot": "Pet (combat crystals)",
+     "name": "Iron Golem Pet (lvl 94)",
+     "stats": "+1 Defense and +0.5 Strength per level (lvl 94 = +94 Def, +47 Str). Subterranean Battler: pet stats up to +100% on Mining Islands (Uncommon+, 1% per level; Common is half). Rare+: Last Stand (Vitality regen below max HP). Legendary: Wisdomforged (Combat Wisdom on Mining Islands)",
+     "howToGet": "Already owned (Golemsmith Gertrude: Reassembled Golemheart + 64 Iron)",
+     "requirements": "none",
+     "status": "have",
+     "statusNote": "Reworked into a Mining pet in 0.28 (Dec 8 2026). At lvl 94 and Uncommon or higher that is roughly +180 Defense and +90 Strength in the Hollows (calculated, wiki page flagged possibly outdated). Use it for Bal, Automatons and Goblins. Check its rarity.",
+     "priority": 9,
+     "verified": true,
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Golem_Pet"
+    },
+    {
+     "slot": "Pet (tunnelling/commissions)",
+     "name": "Copper Golem Pet (lvl 33)",
+     "stats": "+1 Mining Speed per level (lvl 33 = +33). Metallic Affinity: Mining Fortune on Copper/Iron/Gold Ore only. Rare+: Well-Oiled (Mining Speed and Fortune for 60 s after entering an area you haven't visited for 5 min). Legendary: Logistics (10% chance commission progress counts double)",
+     "howToGet": "Already owned (Gertrude: Golemheart + 64 Copper; upgrade at Kat with Small/Medium/Large/Giant Copper Engines)",
+     "requirements": "none",
+     "status": "have",
+     "statusNote": "New in 0.28. Weak at lvl 33 for the Hollows; its Legendary Logistics perk is the reason to level it for commission grinding. Check its rarity.",
+     "priority": 10,
+     "verified": true,
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Copper_Golem_Pet"
+    },
+    {
+     "slot": "Pet (mining, long term)",
+     "name": "Legendary Silverfish (lvl 9)",
+     "stats": "+1 Defense and +0.2 Mining Fortune per level; Legendary: Mining Wisdom, Magnetic, Dexterity (+1.5 Mining Speed per level + Haste)",
+     "howToGet": "Already owned",
+     "requirements": "none",
+     "status": "have",
+     "statusNote": "Too low level to matter yet. Level it while doing Dwarven commissions.",
+     "priority": 11,
+     "verified": true,
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Silverfish_Pet"
+    },
+    {
+     "slot": "Equipment (gloves)",
+     "name": "Ender Gauntlet",
+     "stats": "Epic glove: +15 Health, +10 Defense; doubled only on the End Island",
+     "howToGet": "Already owned (Ender Node drop)",
+     "requirements": "Combat XII",
+     "status": "have",
+     "statusNote": "Too weak for the Hollows. Keep the Speckled gauntlet on for mining; the Speckled piece is also your path to Mithril and Titanium gloves.",
+     "priority": 12,
+     "verified": true,
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Ender_Gauntlet"
     }
    ],
    "intro": "Minimum: start nucleus runs this week"
@@ -720,8 +756,7 @@
   }
  ],
  "missingInfo": [
-  "Purple glove in the equipment wardrobe: read its name (Mithril Gauntlet, Titanium Gauntlet or Amethyst Gauntlet would each change the plan).",
-  "The lvl 94 and lvl 33 pets: names and rarities. A lvl 94 mining or defense pet beats Silverfish lvl 9.",
+  "Rarity of your Iron Golem and Copper Golem pets (changes Subterranean Battler and Well-Oiled/Logistics).",
   "Current HOTM perk levels (/hotm) and HOTM XP progress to tier 5.",
   "Which 5 accessories you have (is the +25 Mining Speed a Haste Artifact?).",
   "Whether commission milestones 3 and 4 are claimable (280 done, milestone 2 shown).",
@@ -783,6 +818,18 @@
   {
    "url": "https://mining-guides.github.io/",
    "reliability": "Low: stale (still mentions Mining Madness, removed in 2024)"
+  },
+  {
+   "url": "https://hypixelskyblock.minecraft.wiki/w/Golem_Pet",
+   "reliability": "Medium-high: reworked in 0.28, page flagged possibly outdated"
+  },
+  {
+   "url": "https://hypixelskyblock.minecraft.wiki/w/Copper_Golem_Pet",
+   "reliability": "Medium-high: new pet, page flagged possibly incomplete"
+  },
+  {
+   "url": "https://hypixelskyblock.minecraft.wiki/w/Ender_Gauntlet",
+   "reliability": "High"
   }
  ]
 }
