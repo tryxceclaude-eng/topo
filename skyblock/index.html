@@ -3,154 +3,289 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nucleus Gear Plan · tryxce_</title>
+<title>Crystal Nucleus gear plan · tryxce_</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0f1115;--panel:#171a21;--panel2:#1e222b;--line:#2a2f3a;--text:#e7e9ee;--dim:#9aa3b2;
-    --have:#3fbf6f;--now:#e0b341;--blocked:#e05656;--accent:#7aa2ff;--purple:#b47cff;
+    --deep:#0f0f10; --bg:#141415; --card:#19191b; --raised:#232325;
+    --line:rgba(237,237,237,.08); --line2:rgba(237,237,237,.14);
+    --t1:#ededed; --t2:#a1a1a6; --t3:#85858b;
+    --have:#3fbf7f; --now:#e8a33d; --blocked:#c9525a;
+    --ease:cubic-bezier(.22,1,.36,1);
+    --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-  a{color:var(--accent)}
-  header{padding:22px 20px 10px;max-width:1100px;margin:auto}
-  h1{margin:0;font-size:24px}
-  .sub{color:var(--dim);font-size:13px;margin-top:4px}
-  main{max-width:1100px;margin:auto;padding:0 20px 60px}
-  .stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:14px 0}
-  .stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
-  .stat b{display:block;font-size:17px}
-  .stat span{color:var(--dim);font-size:12px}
-  .progress{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0 16px}
-  .bar{height:10px;background:var(--panel2);border-radius:6px;overflow:hidden;margin-top:6px}
-  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--have),var(--accent));width:0;transition:width .3s}
-  nav.tabs{display:flex;gap:6px;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5;border-bottom:1px solid var(--line)}
-  nav.tabs button{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:14px}
-  nav.tabs button.on{background:var(--accent);color:#0b0d12;border-color:var(--accent);font-weight:600}
-  .filters{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
-  .filters button{background:transparent;color:var(--dim);border:1px solid var(--line);border-radius:8px;padding:5px 10px;cursor:pointer;font-size:13px}
-  .filters button.on{color:var(--text);border-color:var(--accent)}
-  .filters input{flex:1;min-width:160px;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 10px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
-  .card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
-  .card.have{border-left-color:var(--have)} .card.can_get_now{border-left-color:var(--now)} .card.blocked{border-left-color:var(--blocked)}
-  .card.done{opacity:.55}
-  .row{display:flex;align-items:center;gap:8px;justify-content:space-between}
-  .slot{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
-  .name{font-weight:700;font-size:16px}
-  .chip{font-size:11px;padding:2px 8px;border-radius:999px;white-space:nowrap;font-weight:600}
-  .chip.have{background:rgba(63,191,111,.15);color:var(--have)}
-  .chip.can_get_now{background:rgba(224,179,65,.15);color:var(--now)}
-  .chip.blocked{background:rgba(224,86,86,.15);color:var(--blocked)}
-  .kv{font-size:13.5px} .kv b{color:var(--dim);font-weight:600}
-  .note{font-size:13px;color:var(--dim)}
-  .foot{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--dim);margin-top:auto;padding-top:4px;border-top:1px dashed var(--line)}
-  .foot label{cursor:pointer;display:flex;gap:6px;align-items:center;color:var(--text)}
-  .prio{font-size:12px;color:var(--purple);font-weight:700}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--t1);font:400 14px/20px Geist,system-ui,sans-serif;font-feature-settings:"tnum"}
+  a{color:var(--t1);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px;transition:text-decoration-color 150ms var(--ease)}
+  a:hover{text-decoration-color:var(--t2)}
+  :focus-visible{outline:2px solid var(--t2);outline-offset:2px;border-radius:6px}
+  .mono{font-family:var(--mono)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+
+  /* Header */
+  header{padding:48px 0 32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:center}
+  h1{margin:0;font-size:32px;line-height:1.15;font-weight:500;letter-spacing:-.01em}
+  .meta{margin-top:8px;color:var(--t2);font-size:14px}
+  .meta .mono{color:var(--t3);font-size:12px}
+  .figures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 24px;margin-top:24px}
+  .fig span{display:block;color:var(--t3);font-size:12px;line-height:16px}
+  .fig b{display:block;font:500 20px/28px var(--mono)}
+  .progress{margin-top:24px}
+  .progress .row{display:flex;justify-content:space-between;font-size:13px;color:var(--t2)}
+  .progress .row b{font:500 13px/20px var(--mono);color:var(--t1)}
+  .track{height:4px;background:var(--raised);border-radius:4px;overflow:hidden;margin-top:8px}
+  .track i{display:block;height:100%;background:var(--have);transform-origin:left;transform:scaleX(0);transition:transform 400ms var(--ease)}
+
+  /* The moment: nucleus run order */
+  .nucleus{background:var(--deep);border:1px solid var(--line);border-radius:16px;padding:24px 24px 20px}
+  .nucleus h2{margin:0;font-size:14px;font-weight:500;color:var(--t2)}
+  .nucleus h2 .mono{color:var(--t3);font-size:12px;font-weight:400;margin-left:8px}
+  .gems{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:20px}
+  .gem{appearance:none;background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:8px 4px 4px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:4px;transition:background-color 150ms var(--ease)}
+  .gem:hover{background:var(--card)}
+  .gem svg{width:56px;height:76px;display:block;transition:transform 180ms var(--ease)}
+  .gem:hover svg{transform:translateY(-2px)}
+  .gem .shadow{width:40px;height:6px;border-radius:50%;background:rgba(0,0,0,.55);filter:blur(3px);margin-top:-2px}
+  .gem .n{font:400 12px/16px var(--mono);color:var(--t3);margin-top:8px}
+  .gem .nm{font-size:14px;font-weight:500}
+  .gem .df{font-size:12px;line-height:16px;color:var(--t3)}
+
+  /* Tabs */
+  nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0}
+  nav.tabs .in{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  nav.tabs .in::-webkit-scrollbar{display:none}
+  nav.tabs button{appearance:none;flex:none;background:transparent;border:1px solid transparent;color:var(--t2);font:500 14px/20px Geist,sans-serif;padding:6px 12px;border-radius:8px;cursor:pointer;transition:background-color 150ms var(--ease),color 150ms var(--ease)}
+  nav.tabs button:hover{color:var(--t1);background:var(--card)}
+  nav.tabs button.on{color:var(--t1);background:var(--raised);border-color:var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+
+  section.view{padding:24px 0 64px}
+  .intro{color:var(--t2);font-size:14px;margin:0 0 16px}
+
+  /* Filters */
+  .filters{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+  .seg{display:flex;gap:2px;max-width:100%;overflow-x:auto;scrollbar-width:none;background:var(--deep);border:1px solid var(--line);border-radius:10px;padding:2px}
+  .seg button{appearance:none;background:transparent;border:0;color:var(--t2);font:400 13px/20px Geist,sans-serif;padding:4px 10px;border-radius:8px;cursor:pointer;display:flex;gap:6px;align-items:center;flex:none;white-space:nowrap;transition:background-color 150ms var(--ease),color 150ms var(--ease)}
+  .seg button:hover{color:var(--t1)}
+  .seg button.on{background:var(--raised);color:var(--t1)}
+  .seg .c{font:400 12px/16px var(--mono);color:var(--t3)}
+  .search{flex:1;min-width:180px;height:32px;background:var(--deep);border:1px solid var(--line);border-radius:10px;color:var(--t1);font:400 13px/20px Geist,sans-serif;padding:0 12px;transition:border-color 150ms var(--ease)}
+  .search:focus{outline:none;border-color:var(--line2)}
+  .search::placeholder{color:var(--t3)}
+
+  /* Status facet: the signature */
+  .facet{width:10px;height:14px;flex:none;display:inline-block}
+
+  /* Item rows */
+  .list{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+  .item + .item{border-top:1px solid var(--line)}
+  .item.done .head .name,.item.done .head .slot{opacity:.5}
+  .head{display:grid;grid-template-columns:24px 16px minmax(0,1fr) 128px 76px;gap:12px;align-items:center;padding:12px 16px;min-height:56px;cursor:pointer;transition:background-color 150ms var(--ease)}
+  .head:hover{background:rgba(237,237,237,.025)}
+  .head .pr{font:400 12px/16px var(--mono);color:var(--t3)}
+  .head .name{font-size:14px;font-weight:500;display:block}
+  .head .slot{font-size:12px;line-height:16px;color:var(--t3);display:block;margin-top:2px}
+  .head .st{font-size:13px;color:var(--t2)}
+  .got{display:flex;gap:8px;align-items:center;justify-content:flex-end;font-size:13px;color:var(--t2);cursor:pointer}
+  .got input{appearance:none;width:16px;height:16px;margin:0;border:1px solid var(--line2);border-radius:4px;background:var(--deep);display:grid;place-content:center;cursor:pointer;transition:background-color 150ms var(--ease),border-color 150ms var(--ease)}
+  .got input:checked{background:var(--t1);border-color:var(--t1)}
+  .got input:checked::after{content:"";width:8px;height:4px;border:solid var(--bg);border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+  .body{display:none;padding:0 16px 16px 68px;opacity:0;transform:translateY(-4px);transition:opacity 220ms var(--ease),transform 220ms var(--ease)}
+  .item.open .body{display:block}
+  .item.open .body.in{opacity:1;transform:none}
+  .dl{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px 16px;font-size:13px;line-height:20px}
+  .dl dt{color:var(--t3)} .dl dd{margin:0;color:var(--t1)}
+  .dl dd.note{color:var(--t2)}
+  .src{margin-top:12px;font-size:12px;color:var(--t3);display:flex;gap:12px}
+  .empty{padding:32px;text-align:center;color:var(--t3)}
+
+  /* Plan and info blocks */
+  .block{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin-bottom:16px}
+  .block h3{margin:0 0 12px;font-size:16px;font-weight:500}
+  .block p.note{margin:0 0 12px;color:var(--t2);font-size:13px}
+  ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+  ol.steps li{counter-increment:s;display:grid;grid-template-columns:28px minmax(0,1fr);padding:8px 0;border-top:1px solid var(--line)}
+  ol.steps li:first-child{border-top:0;padding-top:0}
+  ol.steps li::before{content:counter(s,decimal-leading-zero);font:400 12px/20px var(--mono);color:var(--t3)}
+  table{width:100%;border-collapse:collapse;font-size:13px;line-height:20px}
+  th{text-align:left;font-weight:400;color:var(--t3);font-size:12px;padding:0 12px 8px 0;border-bottom:1px solid var(--line)}
+  td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td.num{font-family:var(--mono);text-align:right;white-space:nowrap;color:var(--t2)}
+  td .cr{display:flex;gap:8px;align-items:center;font-weight:500}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  ul.plain{margin:0;padding-left:16px;color:var(--t2);font-size:13px} ul.plain li{margin:4px 0}
   .unv{color:var(--now)}
-  section.block{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
-  section.block h2{margin:0 0 10px;font-size:17px}
-  ol,ul{margin:0;padding-left:20px} li{margin:4px 0}
-  table{width:100%;border-collapse:collapse;font-size:14px}
-  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-  th{color:var(--dim);font-weight:600;font-size:12px;text-transform:uppercase}
-  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  @media(max-width:720px){.two{grid-template-columns:1fr}}
+  .err{margin:32px 0;padding:16px;border:1px solid var(--line2);border-radius:12px;color:var(--t2)}
+  footer{color:var(--t3);font-size:12px;padding:0 0 32px}
   .hidden{display:none}
-  .empty{color:var(--dim);padding:20px;text-align:center}
-  .err{background:#3a1d1d;border:1px solid var(--blocked);padding:12px;border-radius:10px}
+
+  @media (max-width:860px){
+    header{grid-template-columns:1fr;padding:32px 0 24px}
+    .wrap{padding:0 20px}
+    .head{grid-template-columns:16px minmax(0,1fr) 72px;gap:12px}
+    .head .pr,.head .st{display:none}
+    .body{padding:0 16px 16px 44px}
+    .dl{grid-template-columns:1fr;gap:2px}
+    .dl dt{margin-top:8px}
+    .two{grid-template-columns:1fr}
+    .gem svg{width:44px;height:60px}
+    .gem .df{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header>
-  <h1>Crystal Nucleus Gear Plan</h1>
-  <div class="sub" id="sub">Loading…</div>
-</header>
-<main>
-  <div class="stats" id="stats"></div>
-  <div class="progress">
-    <div class="row"><span>Your checklist</span><span id="progTxt">0 / 0</span></div>
-    <div class="bar"><i id="progBar"></i></div>
-  </div>
-
-  <nav class="tabs" id="tabs"></nav>
-
-  <div id="tierView">
-    <div class="filters" id="filters">
-      <button data-f="all" class="on">All</button>
-      <button data-f="have">Have</button>
-      <button data-f="can_get_now">Can get now</button>
-      <button data-f="blocked">Blocked</button>
-      <button data-f="todo">Not ticked</button>
-      <input id="q" placeholder="Search items, slots, requirements…">
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Crystal Nucleus gear plan</h1>
+      <div class="meta" id="meta">Loading</div>
+      <div class="figures" id="figures"></div>
+      <div class="progress">
+        <div class="row"><span>Checklist</span><b id="progTxt">0 of 0</b></div>
+        <div class="track"><i id="progBar"></i></div>
+      </div>
     </div>
-    <div class="grid" id="grid"></div>
-  </div>
+    <div class="nucleus">
+      <h2>Run order<span class="mono">5 crystals</span></h2>
+      <div class="gems" id="gems"></div>
+    </div>
+  </header>
+</div>
 
-  <div id="planView" class="hidden"></div>
-</main>
+<nav class="tabs"><div class="wrap"><div class="in" id="tabs"></div></div></nav>
+
+<div class="wrap">
+  <section class="view" id="tierView">
+    <p class="intro" id="intro"></p>
+    <div class="filters">
+      <div class="seg" id="seg"></div>
+      <input class="search" id="q" type="search" placeholder="Search" aria-label="Search items">
+    </div>
+    <div class="list" id="list"></div>
+  </section>
+  <section class="view hidden" id="otherView"></section>
+  <footer id="foot"></footer>
+</div>
 
 <script>
 const STATUS = {have:"Have", can_get_now:"Can get now", blocked:"Blocked"};
+const STATUS_COLOR = {have:"#3fbf7f", can_get_now:"#e8a33d", blocked:"#c9525a"};
+const GEM_COLOR = {jade:"#3fbf7f", amber:"#f0a23a", amethyst:"#a46ee6", sapphire:"#3f7ff0", topaz:"#efcb45"};
 const KEY = "nucleus-plan-done-v1";
-let DATA = null, tab = null, filter = "all", query = "";
+let DATA = null, tab = null, filter = "all", query = "", openId = null;
 let done = {};
-try { done = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) { done = {}; }
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch(e) {} };
+try { done = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { done = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} };
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const idOf = (t, it) => t + "::" + it.name;
+const isGot = (t, it) => it.status === "have" || !!done[idOf(t, it)];
 
-function link(url, text){ return url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text || "source")}</a>` : ""; }
+function mix(hex, to, amt){
+  const a = parseInt(hex.slice(1), 16), b = to === "w" ? 0xffffff : 0x000000;
+  const ch = (x, s) => (x >> s) & 255;
+  const m = s => Math.round(ch(a, s) + (ch(b, s) - ch(a, s)) * amt);
+  return "#" + [16, 8, 0].map(s => m(s).toString(16).padStart(2, "0")).join("");
+}
+
+function crystalSvg(base, w, h){
+  const L = mix(base, "w", .45), l = mix(base, "w", .18), d = mix(base, "b", .25), D = mix(base, "b", .48), DD = mix(base, "b", .62);
+  return `<svg viewBox="0 0 40 56" width="${w}" height="${h}" aria-hidden="true">
+    <polygon points="20,2 6,16 20,22" fill="${L}"/>
+    <polygon points="20,2 34,16 20,22" fill="${l}"/>
+    <polygon points="6,16 20,22 20,48 6,40" fill="${base}"/>
+    <polygon points="34,16 20,22 20,48 34,40" fill="${d}"/>
+    <polygon points="6,40 20,48 20,54" fill="${D}"/>
+    <polygon points="34,40 20,48 20,54" fill="${DD}"/>
+    <polyline points="9,19 9,37" stroke="${L}" stroke-opacity=".55" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+  </svg>`;
+}
+const facet = st => `<span class="facet" title="${STATUS[st] || ""}">${crystalSvg(STATUS_COLOR[st] || "#85858b", 10, 14)}</span>`;
+function link(url, text){ return url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text || "Source")}</a>` : ""; }
+function fmtDate(s){ const d = new Date(s + "T00:00:00"); return isNaN(d) ? s : d.toLocaleDateString("en-GB", {day:"numeric", month:"short", year:"numeric"}); }
+
+function splitCrystal(c){
+  const m = /^(\S+)\s*\((.*)\)\s*$/.exec(c.name || "");
+  const name = m ? m[1] : c.name, place = m ? m[2] : "";
+  const diff = (c.difficultyForHim || "").split(/[:.]/)[0];
+  return {name, place, diff, color: GEM_COLOR[(name || "").toLowerCase()] || "#85858b"};
+}
 
 function renderHeader(){
   const p = DATA.profile || {};
-  document.getElementById("sub").innerHTML =
-    `${esc(p.ign || "")} ${p.profile ? "· " + esc(p.profile) : ""} ${p.mode ? "· " + esc(p.mode) : ""} · data updated ${esc(DATA.updated || "")}`;
-  const stats = (p.stats || []);
-  document.getElementById("stats").innerHTML = stats.map(s => `<div class="stat"><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join("");
+  document.getElementById("meta").innerHTML = `${esc(p.ign)} on ${esc(p.profile)}, ironman <span class="mono">· updated ${esc(fmtDate(DATA.updated))}</span>`;
+  const pick = ["SkyBlock level","Mining","Combat","HOTM tier","Mithril Powder","Bank"];
+  const stats = (p.stats || []).filter(s => pick.includes(s.label));
+  document.getElementById("figures").innerHTML = stats.map(s => `<div class="fig"><span>${esc(s.label)}</span><b>${esc(s.value)}</b></div>`).join("");
+  const crystals = [...(DATA.crystals || [])].sort((a, b) => (a.order || 9) - (b.order || 9));
+  document.getElementById("gems").innerHTML = crystals.map(c => {
+    const x = splitCrystal(c);
+    return `<button class="gem" data-crystal title="${esc(x.place)}">${crystalSvg(x.color, 56, 76)}<span class="shadow"></span>
+      <span class="n">${String(c.order).padStart(2, "0")}</span><span class="nm">${esc(x.name)}</span><span class="df">${esc(x.diff)}</span></button>`;
+  }).join("");
+  document.querySelectorAll("[data-crystal]").forEach(b => b.onclick = () => { tab = "plan"; render(); document.getElementById("crystals")?.scrollIntoView({behavior:"smooth", block:"start"}); });
+  document.getElementById("foot").innerHTML = `Ticks are saved in this browser. To update the plan, edit <span class="mono">skyblock/data.json</span> in the repo.`;
 }
 
+const TAB_NAMES = {plan:"Plan", info:"Sources"};
 function renderTabs(){
-  const tabs = DATA.tiers.map(t => ({id:t.id, name:t.name})).concat([{id:"plan", name:"Plan & HOTM"}, {id:"info", name:"Sources & notes"}]);
+  const tabs = DATA.tiers.map(t => ({id:t.id, name:t.name})).concat([{id:"plan", name:"Plan"}, {id:"info", name:"Sources"}]);
   if (!tab) tab = tabs[0].id;
-  document.getElementById("tabs").innerHTML = tabs.map(t => `<button data-t="${t.id}" class="${t.id===tab?"on":""}">${esc(t.name)}</button>`).join("");
-  document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { tab = b.dataset.t; render(); window.scrollTo({top: document.getElementById("tabs").offsetTop - 4, behavior:"smooth"}); });
+  document.getElementById("tabs").innerHTML = tabs.map(t => `<button data-t="${t.id}" class="${t.id === tab ? "on" : ""}">${esc(t.name)}</button>`).join("");
+  document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { tab = b.dataset.t; openId = null; render(); });
 }
 
 function updateProgress(){
   let total = 0, n = 0;
-  DATA.tiers.forEach(t => t.items.forEach(it => { total++; if (done[idOf(t.id,it)] || it.status === "have") n++; }));
-  document.getElementById("progTxt").textContent = `${n} / ${total} items (have or ticked)`;
-  document.getElementById("progBar").style.width = total ? (100*n/total) + "%" : "0";
+  DATA.tiers.forEach(t => t.items.forEach(it => { total++; if (isGot(t.id, it)) n++; }));
+  document.getElementById("progTxt").textContent = `${n} of ${total}`;
+  document.getElementById("progBar").style.transform = `scaleX(${total ? n / total : 0})`;
 }
 
 function renderTier(){
   const t = DATA.tiers.find(x => x.id === tab);
-  const q = query.toLowerCase();
-  const items = [...t.items].sort((a,b) => (a.priority||99) - (b.priority||99)).filter(it => {
-    const isDone = !!done[idOf(t.id,it)];
-    if (filter === "todo" && (isDone || it.status === "have")) return false;
+  document.getElementById("intro").textContent = (t.intro || "").replace(/^[^:]*:\s*/, "").replace(/^./, c => c.toUpperCase());
+  const count = s => t.items.filter(it => s === "all" ? true : s === "todo" ? !isGot(t.id, it) : it.status === s).length;
+  const segs = [["all","All"],["have","Have"],["can_get_now","Can get now"],["blocked","Blocked"],["todo","Not done"]];
+  document.getElementById("seg").innerHTML = segs.map(([k, n]) => `<button data-f="${k}" class="${filter === k ? "on" : ""}">${k !== "all" && k !== "todo" ? facet(k) : ""}${n}<span class="c">${count(k)}</span></button>`).join("");
+  document.querySelectorAll("#seg button").forEach(b => b.onclick = () => { filter = b.dataset.f; renderTier(); });
+
+  const q = query.trim().toLowerCase();
+  const items = [...t.items].sort((a, b) => (a.priority || 99) - (b.priority || 99)).filter(it => {
+    if (filter === "todo" && isGot(t.id, it)) return false;
     if (["have","can_get_now","blocked"].includes(filter) && it.status !== filter) return false;
     if (q && !JSON.stringify(it).toLowerCase().includes(q)) return false;
     return true;
   });
-  const grid = document.getElementById("grid");
-  if (!items.length) { grid.innerHTML = `<div class="empty">Nothing matches.</div>`; return; }
-  grid.innerHTML = (t.intro ? `<div class="note" style="grid-column:1/-1">${esc(t.intro)}</div>` : "") + items.map(it => {
-    const id = idOf(t.id,it), isDone = !!done[id];
-    return `<div class="card ${esc(it.status)} ${isDone?"done":""}">
-      <div class="row"><span class="slot">${esc(it.slot)}</span><span class="chip ${esc(it.status)}">${STATUS[it.status]||esc(it.status)}</span></div>
-      <div class="row"><span class="name">${esc(it.name)}</span>${it.priority?`<span class="prio">#${esc(it.priority)}</span>`:""}</div>
-      ${it.stats?`<div class="kv"><b>Does:</b> ${esc(it.stats)}</div>`:""}
-      ${it.howToGet?`<div class="kv"><b>Get it:</b> ${esc(it.howToGet)}</div>`:""}
-      ${it.requirements?`<div class="kv"><b>Needs:</b> ${esc(it.requirements)}</div>`:""}
-      ${it.statusNote?`<div class="note">${esc(it.statusNote)}</div>`:""}
-      <div class="foot">
-        <span>${it.verified===false?'<span class="unv">unverified</span> · ':""}${link(it.source,"wiki")}</span>
-        <label><input type="checkbox" data-id="${esc(id)}" ${isDone?"checked":""}> got it</label>
+  const list = document.getElementById("list");
+  if (!items.length) { list.innerHTML = `<div class="empty">Nothing matches</div>`; return; }
+  list.innerHTML = items.map(it => {
+    const id = idOf(t.id, it), ticked = !!done[id], got = isGot(t.id, it), open = openId === id;
+    const rows = [["Does", it.stats], ["Get it", it.howToGet], ["Needs", it.requirements], ["Note", it.statusNote]]
+      .filter(r => r[1]).map(([k, v]) => `<dt>${k}</dt><dd class="${k === "Note" ? "note" : ""}">${esc(v)}</dd>`).join("");
+    return `<div class="item ${got ? "done" : ""} ${open ? "open" : ""}" data-id="${esc(id)}">
+      <div class="head" role="button" tabindex="0" aria-expanded="${open}">
+        <span class="pr">${String(it.priority || "").padStart(2, "0")}</span>
+        ${facet(it.status)}
+        <span><span class="name">${esc(it.name)}</span><span class="slot">${esc(it.slot)}</span></span>
+        <span class="st">${STATUS[it.status] || esc(it.status)}</span>
+        <label class="got" onclick="event.stopPropagation()">${it.status === "have" ? "" : "Got it"}<input type="checkbox" data-id="${esc(id)}" ${ticked || it.status === "have" ? "checked" : ""} ${it.status === "have" ? "disabled" : ""} aria-label="Got ${esc(it.name)}"></label>
+      </div>
+      <div class="body ${open ? "in" : ""}">
+        <dl class="dl">${rows}</dl>
+        <div class="src">${link(it.source, "Wiki page")}${it.verified === false ? '<span class="unv">Unverified</span>' : ""}</div>
       </div>
     </div>`;
   }).join("");
-  grid.querySelectorAll("input[type=checkbox]").forEach(cb => cb.onchange = () => {
+  list.querySelectorAll(".head").forEach(h => {
+    const toggle = () => { const id = h.parentElement.dataset.id; openId = openId === id ? null : id; renderTier(); };
+    h.onclick = toggle;
+    h.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } };
+  });
+  list.querySelectorAll("input[type=checkbox]").forEach(cb => cb.onchange = () => {
     if (cb.checked) done[cb.dataset.id] = 1; else delete done[cb.dataset.id];
     save(); updateProgress(); renderTier();
   });
@@ -158,54 +293,55 @@ function renderTier(){
 
 function renderPlan(){
   const h = DATA.hotm || {}, m = DATA.money || {};
-  const crystals = [...(DATA.crystals||[])].sort((a,b)=>(a.order||9)-(b.order||9));
+  const crystals = [...(DATA.crystals || [])].sort((a, b) => (a.order || 9) - (b.order || 9));
   return `
-  <section class="block"><h2>Next actions</h2><ol>${(DATA.nextActions||[]).map(a=>`<li>${esc(a)}</li>`).join("")}</ol></section>
-  <section class="block"><h2>Crystal order for your first runs</h2>
-    <table><tr><th>#</th><th>Crystal</th><th>How</th><th>For you</th></tr>
-    ${crystals.map(c=>`<tr><td>${esc(c.order)}</td><td><b>${esc(c.name)}</b></td><td>${esc(c.how)}</td><td>${esc(c.difficultyForHim)}</td></tr>`).join("")}</table>
-  </section>
-  <section class="block"><h2>Where to spend Mithril Powder</h2>
-    ${h.notes?`<p class="note">${esc(h.notes)}</p>`:""}
+  <div class="block"><h3>Next actions</h3><ol class="steps">${(DATA.nextActions || []).map(a => `<li><span>${esc(a)}</span></li>`).join("")}</ol></div>
+  <div class="block" id="crystals"><h3>Crystals in run order</h3>
+    <table><tr><th>Crystal</th><th>How</th><th>For you</th></tr>
+    ${crystals.map(c => { const x = splitCrystal(c); return `<tr><td><span class="cr">${crystalSvg(x.color, 12, 17)}${esc(x.name)}</span><span style="color:var(--t3);font-size:12px">${esc(x.place)}</span></td><td>${esc(c.how)}</td><td style="color:var(--t2)">${esc(c.difficultyForHim)}</td></tr>`; }).join("")}</table>
+  </div>
+  <div class="block"><h3>Where to spend Mithril Powder</h3>
+    ${h.notes ? `<p class="note">${esc(h.notes)}</p>` : ""}
     <table><tr><th>Perk</th><th>Levels</th><th>Why</th></tr>
-    ${(h.spendMithril||[]).map(p=>`<tr><td><b>${esc(p.perk)}</b>${p.verified===false?' <span class="unv">(unverified)</span>':""}</td><td>${esc(p.levels)}</td><td>${esc(p.why)}</td></tr>`).join("")}</table>
-  </section>
+    ${(h.spendMithril || []).map(p => `<tr><td style="font-weight:500">${esc(p.perk)}${p.verified === false ? ' <span class="unv">Unverified</span>' : ""}</td><td>${esc(p.levels)}</td><td style="color:var(--t2)">${esc(p.why)}</td></tr>`).join("")}</table>
+  </div>
   <div class="two">
-    <section class="block"><h2>Buy with your coins</h2><table>${(m.buy||[]).map(b=>`<tr><td>${esc(b.item)}</td><td>${esc(b.cost)}</td></tr>`).join("")}</table></section>
-    <section class="block"><h2>Keep in reserve</h2><table>${(m.reserve||[]).map(b=>`<tr><td>${esc(b.item)}</td><td>${esc(b.cost)}</td></tr>`).join("")}</table></section>
+    <div class="block"><h3>Spend</h3><table>${(m.buy || []).map(b => `<tr><td>${esc(b.item)}</td><td class="num">${esc(b.cost)}</td></tr>`).join("")}</table></div>
+    <div class="block"><h3>Keep in reserve</h3><table>${(m.reserve || []).map(b => `<tr><td>${esc(b.item)}</td><td class="num">${esc(b.cost)}</td></tr>`).join("")}</table></div>
   </div>`;
 }
 
 function renderInfo(){
   return `
-  <section class="block"><h2>Don't follow old guides</h2>
-    <table><tr><th>Old guides say</th><th>Now</th><th>When</th></tr>
-    ${(DATA.oldGuides||[]).map(o=>`<tr><td>${esc(o.old)}</td><td>${esc(o.now)}</td><td>${esc(o.date)}</td></tr>`).join("")}</table>
-  </section>
-  <section class="block"><h2>Still to check in game</h2><ul>${(DATA.missingInfo||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>
-  <section class="block"><h2>Sources and reliability</h2><ul>${(DATA.sources||[]).map(s=>`<li>${link(s.url,s.url)} — ${esc(s.reliability)}</li>`).join("")}</ul></section>
-  <p class="note">Ticks are saved in this browser only. To update the plan, edit <code>skyblock/data.json</code> in the repo.</p>`;
+  <div class="block"><h3>Changed since older guides</h3>
+    <table><tr><th>Older guides say</th><th>Now</th><th>When</th></tr>
+    ${(DATA.oldGuides || []).map(o => `<tr><td style="color:var(--t2)">${esc(o.old)}</td><td>${esc(o.now)}</td><td class="mono" style="color:var(--t3);font-size:12px">${esc(o.date)}</td></tr>`).join("")}</table>
+  </div>
+  <div class="block"><h3>Still to check in game</h3><ul class="plain">${(DATA.missingInfo || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+  <div class="block"><h3>Sources</h3>
+    <table><tr><th>Page</th><th>Reliability</th></tr>
+    ${(DATA.sources || []).map(s => `<tr><td>${link(s.url, s.url.replace(/^https:\/\/(www\.)?/, "").replace(/\/w\//, " · ").slice(0, 70))}</td><td style="color:var(--t2)">${esc(s.reliability)}</td></tr>`).join("")}</table>
+  </div>`;
 }
 
 function render(){
   renderTabs();
   const isTier = DATA.tiers.some(t => t.id === tab);
   document.getElementById("tierView").classList.toggle("hidden", !isTier);
-  const pv = document.getElementById("planView");
-  pv.classList.toggle("hidden", isTier);
-  if (isTier) renderTier(); else pv.innerHTML = tab === "plan" ? renderPlan() : renderInfo();
+  const ov = document.getElementById("otherView");
+  ov.classList.toggle("hidden", isTier);
+  if (isTier) renderTier(); else ov.innerHTML = tab === "plan" ? renderPlan() : renderInfo();
   updateProgress();
 }
 
-document.querySelectorAll("#filters button").forEach(b => b.onclick = () => {
-  filter = b.dataset.f;
-  document.querySelectorAll("#filters button").forEach(x => x.classList.toggle("on", x === b));
-  renderTier();
-});
 document.getElementById("q").oninput = e => { query = e.target.value; renderTier(); };
 
-fetch("data.json?v=" + Date.now()).then(r => r.json()).then(d => { DATA = d; renderHeader(); render(); })
-  .catch(e => { document.querySelector("main").innerHTML = `<div class="err">Couldn't load data.json: ${esc(e.message)}</div>`; });
+fetch("data.json?v=" + Date.now()).then(r => r.json()).then(d => {
+  DATA = d; renderHeader(); render();
+  requestAnimationFrame(() => document.querySelectorAll(".item.open .body").forEach(b => b.classList.add("in")));
+}).catch(e => {
+  document.querySelector("header").insertAdjacentHTML("afterend", `<div class="err">Couldn't load data.json: ${esc(e.message)}</div>`);
+});
 </script>
 </body>
 </html>
