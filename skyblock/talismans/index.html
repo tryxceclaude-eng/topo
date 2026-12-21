@@ -153,6 +153,13 @@
   .head{grid-template-columns:24px minmax(0,1fr) 48px 24px}
   header{align-items:center}
   .do{margin-top:20px}
+  .slot{transition:border-color 120ms var(--ease),background-color 120ms var(--ease)}
+  .slot.hot{border:1px solid var(--t1);background:var(--raised)}
+  .slot:focus-visible{outline-offset:1px}
+  .tip{position:fixed;z-index:20;left:0;top:0;max-width:264px;padding:8px 12px;border-radius:8px;background:var(--raised);border:1px solid var(--line2);pointer-events:none;opacity:0;visibility:hidden}
+  .tip.on{opacity:1;visibility:visible}
+  .tip b{display:block;font-size:14px;line-height:20px;font-weight:500}
+  .tip span{display:block;font-size:12px;line-height:16px;color:var(--t2)}
   .gh{margin:24px 0 8px;font-size:14px;font-weight:500;color:var(--t2)}
   .tools + .gh{margin-top:0}
   .reqs li{flex-wrap:wrap}
@@ -180,6 +187,7 @@
 </div>
 <nav class="bar"><div class="wrap"><div class="in"><div class="seg" id="tabs"></div></div></div></nav>
 <div class="wrap"><section class="view" id="view"></section><footer id="foot"></footer></div>
+<div class="tip" id="tip" role="tooltip"></div>
 <script src="engine.js"></script>
 <script src="app.js"></script>
 </body>

@@ -52,7 +52,9 @@ function summary(plan) {
   $("apNow").textContent = ap; $("apSub").textContent = `Accessory Power, ${used} of ${sl} slots used`;
   const own = Object.keys(F.lines).map(l => F.best(P, l)).filter(Boolean).sort((a, b) => b.ap - a.ap);
   const nx = plan.steps.filter(s => s.newSlot).slice(0, Math.max(0, sl - own.length));
-  $("slots").innerHTML = Array.from({ length: Math.min(96, sl) }, (_, i) => own[i] ? `<div class="slot f" style="--c:${RC(own[i].rarity)}" title="${esc(own[i].name)}"></div>` : nx[i - own.length] ? `<div class="slot n" style="--c:${RC(nx[i - own.length].it.rarity)}" title="Next: ${esc(nx[i - own.length].it.name)}"></div>` : `<div class="slot"></div>`).join("");
+  const cell = (it, cls, s) => `<div class="slot ${cls}" style="--c:${RC(it.rarity)}" tabindex="0" data-slot="${esc(it.id)}" data-sub="${esc(s)}" aria-label="${esc(it.name + ", " + s)}"></div>`;
+  $("tip").classList.remove("on");
+  $("slots").innerHTML = Array.from({ length: Math.min(96, sl) }, (_, i) => { const r = nx[i - own.length]; return own[i] ? cell(own[i], "f", `${own[i].rarity}, +${own[i].ap}`) : r ? cell(r.it, "n", `Next: ${work(r)}`) : `<div class="slot"></div>`; }).join("");
   $("legend").innerHTML = ["Common", "Uncommon", "Rare", "Epic", "Legendary"].map(r => `<span><i style="--c:${RC(r)}"></i>${r}</span>`).join("") + "<span>Dashed: next</span>";
   $("nextLine").innerHTML = plan.steps.length ? `<b>${plan.ap}</b> after the ${plan.steps.length} below${plan.full ? ". Your bag is then full, so more Redstone is needed" : ""}` : "";
 }
@@ -93,6 +95,22 @@ function render() {
   $("view").innerHTML = VIEWS[tab](plan, res);
 }
 const got = id => { const it = F.byId[id]; F.lines[it.line].forEach(i => { if (i.tier <= it.tier) delete P.owned[i.id]; }); P.owned[id] = 1; };
+/* Name of the slot under the pointer. Shows at once and stays while crossing the gaps between slots */
+function tip(slot) {
+  const el = $("tip"); document.querySelectorAll(".slot.hot").forEach(x => x.classList.remove("hot"));
+  if (!slot) return el.classList.remove("on");
+  slot.classList.add("hot");
+  el.innerHTML = `<b>${esc(F.byId[slot.dataset.slot].name)}</b><span>${esc(slot.dataset.sub)}</span>`;
+  const s = slot.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight, above = s.top > h + 16;
+  el.style.left = Math.min(innerWidth - w - 8, Math.max(8, s.left + s.width / 2 - w / 2)) + "px";
+  el.style.top = (above ? s.top - h - 8 : s.bottom + 8) + "px";
+  el.classList.add("on");
+}
+$("slots").addEventListener("pointerover", e => { const s = e.target.closest(".slot"); if (s) tip(s.dataset.slot ? s : null); });
+$("slots").addEventListener("pointerleave", e => { if (e.pointerType !== "touch") tip(null); });
+$("slots").addEventListener("focusin", e => tip(e.target.closest("[data-slot]")));
+$("slots").addEventListener("focusout", () => tip(null));
+addEventListener("scroll", () => tip(null), { passive: true });
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-tab],[data-target],[data-filt],#reset"), h = e.target.closest(".head");
   if (b) {
