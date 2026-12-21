@@ -182,7 +182,7 @@
      "howToGet": "Each piece: 1 Miner Armor piece + 256 Hard Stone (1,024 total). Miner Armor: 2.5% from Miner Zombies and Miner Skeletons in the Deep Caverns",
      "requirements": "Hard Stone II (you have I, 323)",
      "status": "blocked",
-     "statusNote": "The main upgrade before Bal. Get Hard Stone II on your first runs, farm the 4 Miner pieces in the Deep Caverns. Later reforge Wise for AOTE mana",
+     "statusNote": "Pick this over Golem Armor for the Hollows: 600 Defense and 180 Strength there plus heat immunity, against Golem's 250 Defense. Get Hard Stone II on your first runs and farm the 4 Miner pieces in the Deep Caverns. Later reforge Wise for AOTE mana",
      "priority": 7,
      "verified": true,
      "source": "https://hypixelskyblock.minecraft.wiki/w/Heat_Armor",
@@ -1003,6 +1003,8 @@
     "title": "Maxwell power: which to pick",
     "facts": [
      "Accessory Power (formerly Magical Power, renamed July 2026) comes from every accessory in your bag: Common 3, Uncommon 5, Rare 8, Epic 12, Legendary 16, Mythic 22",
+     "Target before nucleus runs: about 70 Accessory Power. That's every 'can get now' talisman on this tab (Haste Artifact 12, Experience Ring 8, the rest 3 to 5 each). At 70 AP Protected gives about +29 Health and +27 Defense, at 150 AP about +67 and +62 (calculated from the wiki's 250 AP values)",
+     "Accessory Power is not required for nucleus runs. It only adds combat stats, tuning points and 1 SkyBlock XP per point",
      "Your power turns Accessory Power into stats. No power gives Mining Speed or Mining Fortune, so pick it for survival and combat in the Hollows",
      "With only a few accessories the power's stats are small. More cheap accessories matter more than the choice of power right now"
     ],
