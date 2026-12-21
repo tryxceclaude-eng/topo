@@ -997,22 +997,34 @@
     ],
     "picks": [
      {
-      "when": "Now (Combat 14, starter powers only)",
-      "power": "Protected",
-      "why": "Most Health and Defense of the starter powers (at 250 AP: +113 Health, +104 Defense). Best for surviving Bal and Automaton lasers",
-      "alt": "Warrior if you die less than you'd like to kill faster (at 250 AP: +81 Strength, +58 Crit Damage)"
+      "when": "Now, Combat 14",
+      "power": "Warrior",
+      "why": "The damage pick of the starter powers. Your armor and Iron Golem pet already cover defense",
+      "alt": "Protected if you keep dying"
      },
      {
-      "when": "At Combat XV (you're one level away)",
+      "when": "Combat 15, main power",
+      "power": "Silky",
+      "why": "About +84 Crit Damage and +5 Attack Speed at 100 AP. Unlock: 9 Luxurious Spools at Maxwell, 1 from every Arachne kill. Arachne: 20,000 health, summoned with 4 Arachne's Callings, which every Arachne's Keeper drops",
+      "alt": "Commando until you have the 9 Spools. Put Sharp on your sword, Silky needs Crit Chance"
+     },
+     {
+      "when": "For Bal",
       "power": "Prepared",
-      "why": "Slightly more Health and Defense than Protected (at 250 AP: +120 Health, +109 Defense)",
-      "alt": "Commando for damage (+81 Strength, +81 Crit Damage at 250 AP)"
+      "why": "About +46 Health and +42 Defense at 100 AP. Damage doesn't matter there, every hit does 1",
+      "alt": "Protected is nearly the same"
+     },
+     {
+      "when": "Combat 20",
+      "power": "Bloody",
+      "why": "Strength and Crit Damage plus 10 Attack Speed. Unlock: 9 Beating Hearts, 1% from Bats",
+      "alt": "Long grind, only a small step up from Silky"
      },
      {
       "when": "Once you have an AOTE",
       "power": "Sighted",
-      "why": "+347 Intelligence at 250 AP, the mana for teleports. Unlocked with the Ender Monocle (Seers in The End, Combat XV)",
-      "alt": "Pretty (starter, +104 Intelligence at 250 AP) until you have the Monocle"
+      "why": "Intelligence for teleports. Unlock: 9 Ender Monocles, 1% from Seers in The End",
+      "alt": "Pretty until then"
      }
     ],
     "source": "https://hypixelskyblock.minecraft.wiki/w/Powers"
