@@ -117,7 +117,8 @@
      "statusNote": "Don't upgrade before your first run. The Ruby Drill is for gem grinding later",
      "priority": 2,
      "verified": true,
-     "source": "https://hypixelskyblock.minecraft.wiki/w/Breaking_Power"
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Breaking_Power",
+     "build": "pickaxe"
     },
     {
      "group": "Before your first run: Jade, Amber, Amethyst",
@@ -130,7 +131,8 @@
      "statusNote": "Best weapon you can get today. Target later: Golem Sword (needs Iron VII)",
      "priority": 3,
      "verified": true,
-     "source": "https://hypixelskyblock.minecraft.wiki/w/Raider_Sword"
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Raider_Sword",
+     "build": "sword"
     },
     {
      "group": "Before your first run: Jade, Amber, Amethyst",
@@ -143,7 +145,8 @@
      "statusNote": "Wear it instead of Mineral in the Hollows. Mine Hard Stone the whole session: that unlocks Heat Armor",
      "priority": 4,
      "verified": true,
-     "source": "https://hypixelskyblock.minecraft.wiki/w/Glacite_Armor"
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Glacite_Armor",
+     "build": "armor"
     },
     {
      "group": "Before your first run: Jade, Amber, Amethyst",
@@ -182,7 +185,8 @@
      "statusNote": "The main upgrade before Bal. Get Hard Stone II on your first runs, farm the 4 Miner pieces in the Deep Caverns. Later reforge Wise for AOTE mana",
      "priority": 7,
      "verified": true,
-     "source": "https://hypixelskyblock.minecraft.wiki/w/Heat_Armor"
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Heat_Armor",
+     "build": "armor"
     },
     {
      "group": "Before Bal (Topaz) and Sapphire",
@@ -221,7 +225,8 @@
      "statusNote": "Only if Bal's knockback keeps pushing you into lava. Heat Armor is better everywhere else",
      "priority": 10,
      "verified": true,
-     "source": "https://hypixelskyblock.minecraft.wiki/w/Golem_Armor"
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Golem_Armor",
+     "build": "armor"
     },
     {
      "group": "Before Bal (Topaz) and Sapphire",
@@ -253,7 +258,8 @@
      "statusNote": "Enough for nucleus runs (no crystal needs gem mining). It cannot mine any gemstone, so skip Gemstone Collector commissions.",
      "priority": 1,
      "verified": true,
-     "source": "https://hypixelskyblock.minecraft.wiki/w/Breaking_Power"
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Breaking_Power",
+     "build": "pickaxe"
     },
     {
      "slot": "Mining armor",
@@ -265,7 +271,8 @@
      "statusNote": "Wear this in the Hollows instead of Mineral. Mineral's 100 Block Fortune and Mining Spread matter little for crystals.",
      "priority": 2,
      "verified": true,
-     "source": "https://hypixelskyblock.minecraft.wiki/w/Glacite_Armor"
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Glacite_Armor",
+     "build": "armor"
     },
     {
      "slot": "Combat/survival armor",
@@ -277,7 +284,8 @@
      "statusNote": "Needs 3,840 Iron in inventory or sacks. Swap in for Bal (knockback and fireballs) and Automatons (750 damage).",
      "priority": 3,
      "verified": true,
-     "source": "https://hypixelskyblock.minecraft.wiki/w/Golem_Armor"
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Golem_Armor",
+     "build": "armor"
     },
     {
      "slot": "Weapon",
@@ -289,7 +297,8 @@
      "statusNote": "Fine for Goblins, Sludges and Bal. Bal is Shielded (200 hits, 1 damage per hit), so damage does not matter there. Too weak for Automatons (15k-20k HP).",
      "priority": 4,
      "verified": true,
-     "source": "https://hypixelskyblock.minecraft.wiki/w/Fancy_Sword"
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Fancy_Sword",
+     "build": "sword"
     },
     {
      "slot": "Movement",
@@ -416,7 +425,8 @@
      "statusNote": "Roughly 2x the Fancy Sword even with Bejeweled Blade ((5+80)x1.5 vs (5+20)x2.5). Enchant it at the table. Main use: Automatons for Sapphire.",
      "priority": 1,
      "verified": true,
-     "source": "https://hypixelskyblock.minecraft.wiki/w/Raider_Sword"
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Raider_Sword",
+     "build": "sword"
     },
     {
      "slot": "Healing",
@@ -512,7 +522,8 @@
      "statusNote": "Blocked by materials: 10 Glacite Jewels (Glacite Walkers in the Dwarven Mines, 1% each), 10 Treasurite (1% from Mithril Deposits mobs, ~3% from Mithril Deposits chests), 6 Fine Ruby (each nucleus gives 1 Fine of each Hollows gem), plus about 51k each of Coal, Diamond and Gold. Skip the Mithril Drill: it also needs a Drill Motor.",
      "priority": 9,
      "verified": true,
-     "source": "https://hypixelskyblock.minecraft.wiki/w/Ruby_Drill_TX-15"
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Ruby_Drill_TX-15",
+     "build": "pickaxe"
     },
     {
      "slot": "Weapon",
@@ -524,7 +535,8 @@
      "statusNote": "Blocked: needs ~3,300 more Iron collection plus 51,200 Iron. Best ironman weapon upgrade for the Hollows. Pairs with Golem Armor.",
      "priority": 10,
      "verified": true,
-     "source": "https://hypixelskyblock.minecraft.wiki/w/Golem_Sword"
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Golem_Sword",
+     "build": "sword"
     },
     {
      "slot": "Reforge",
@@ -567,7 +579,8 @@
      "statusNote": "Blocked: Ruby Drill first, plus 960 Sludge Juice.",
      "priority": 4,
      "verified": true,
-     "source": "https://hypixelskyblock.minecraft.wiki/w/Gemstone_Drill_LT-522"
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Gemstone_Drill_LT-522",
+     "build": "pickaxe"
     },
     {
      "slot": "Mining tool",
@@ -579,7 +592,8 @@
      "statusNote": "Blocked: HOTM 5 (60,000 HOTM XP above tier 4) and Gemstone Drill.",
      "priority": 5,
      "verified": true,
-     "source": "https://hypixelskyblock.minecraft.wiki/w/Gemstone_Drill_LT-522"
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Gemstone_Drill_LT-522",
+     "build": "pickaxe"
     },
     {
      "slot": "Equipment",
@@ -627,7 +641,8 @@
      "statusNote": "Blocked: HOTM 6 and huge gem costs.",
      "priority": 9,
      "verified": true,
-     "source": "https://hypixelskyblock.minecraft.wiki/w/Armor_of_Divan"
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Armor_of_Divan",
+     "build": "armor"
     },
     {
      "slot": "Mining tool",
@@ -639,7 +654,8 @@
      "statusNote": "Endgame. 50M coins on ironman is months away.",
      "priority": 10,
      "verified": true,
-     "source": "https://hypixelskyblock.minecraft.wiki/w/Divan's_Drill"
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Divan's_Drill",
+     "build": "pickaxe"
     },
     {
      "slot": "Movement",
@@ -651,7 +667,8 @@
      "statusNote": "Blocked: ~24,200 more Ender Pearls. Endermen now drop only 1 pearl (Nov 2026); Zealots drop 4. Enderman minions are the ironman path.",
      "priority": 11,
      "verified": true,
-     "source": "https://hypixelskyblock.minecraft.wiki/w/Ender_Pearl"
+     "source": "https://hypixelskyblock.minecraft.wiki/w/Ender_Pearl",
+     "build": "sword"
     },
     {
      "slot": "Mana / pet",
@@ -1007,5 +1024,204 @@
    "reliability": "High"
   }
  ],
- "petRanking": true
+ "petRanking": true,
+ "enchantingLevel": 12,
+ "builds": {
+  "sword": {
+   "title": "Sword build",
+   "appliesTo": "Raider Sword, Golem Sword, Aspect of the End",
+   "reforge": {
+    "now": "Reroll basic reforges until you get Spicy, Sharp or Legendary",
+    "why": "Legendary-rarity values: Spicy +80 Crit Damage +10 Strength, Sharp +75 Crit Damage +20 Crit Chance, Legendary +25 Strength +15 Crit Chance +28 Crit Damage. Epic (+40 Strength +35 Crit Damage) is fine if your Crit Chance is low",
+    "cost": "500 coins per roll, needs Mining V",
+    "later": "Stone reforges for swords come from Dungeons and slayers, not worth chasing before nucleus runs",
+    "source": "https://hypixelskyblock.minecraft.wiki/w/Reforging/Sword"
+   },
+   "enchants": [
+    {
+     "name": "Sharpness",
+     "level": "V",
+     "source": "Enchanting Table",
+     "ench": 0,
+     "why": "+melee damage. VI–VII later from Experiments"
+    },
+    {
+     "name": "Critical",
+     "level": "V",
+     "source": "Enchanting Table",
+     "ench": 9,
+     "why": "+Crit Damage. VII later from Experiments"
+    },
+    {
+     "name": "Giant Killer",
+     "level": "Table max",
+     "source": "Enchanting Table",
+     "ench": 8,
+     "why": "Bonus vs high-HP mobs like Automatons (15k–20k HP). Excludes Titan Killer"
+    },
+    {
+     "name": "First Strike",
+     "level": "Table max",
+     "source": "Enchanting Table",
+     "ench": 10,
+     "why": "Big first hit. Excludes Triple-Strike"
+    },
+    {
+     "name": "Cubism",
+     "level": "Table max",
+     "source": "Enchanting Table",
+     "ench": 3,
+     "why": "Bonus vs Cubic mobs, which includes Yogs in the Magma Fields"
+    },
+    {
+     "name": "Life Steal",
+     "level": "Table max",
+     "source": "Enchanting Table",
+     "ench": 5,
+     "why": "Heals on every hit, your only sustain until the Wand. Excludes Mana Steal"
+    },
+    {
+     "name": "Cleave",
+     "level": "Table max",
+     "source": "Enchanting Table",
+     "ench": 4,
+     "why": "Hits nearby mobs too, good for Goblins and Sludges"
+    },
+    {
+     "name": "Execute",
+     "level": "Table max",
+     "source": "Enchanting Table",
+     "ench": 14,
+     "why": "Bonus vs low-HP targets. Excludes Prosecute"
+    },
+    {
+     "name": "Ultimate Wise",
+     "level": "I+",
+     "source": "Dungeon chests (on ironman)",
+     "ench": 20,
+     "why": "Only on the AOTE, cheaper teleports. Later"
+    }
+   ],
+   "skip": "Smite (Hollows mobs aren't Undead), Ender Slayer (no Endermen), Thunderlord (single target)"
+  },
+  "pickaxe": {
+   "title": "Pickaxe and drill build",
+   "appliesTo": "Mithril Pickaxe, Ruby, Gemstone and Topaz Drills",
+   "reforge": {
+    "now": "Reroll basic reforges until Excellent (Legendary +20 Mining Speed) or Sturdy (+15 Mining Speed, +15 Defense)",
+    "why": "Basic tool reforges are tiny, Excellent is the best for speed",
+    "cost": "500 coins per roll, needs Mining V",
+    "later": "Fruitful (Black Diamond: +40 Mining Speed, +10 Mining Fortune, +75 Defense on Mining Islands) or Auspicious (Dwarven Geode: +50 Mining Speed, +16 Mining Fortune, +1% Fortune). Best: Lustrous (Gleaming Crystal: +50 / +50). Scraped (Pocket Iceberg) gives +1 Breaking Power",
+    "source": "https://hypixelskyblock.minecraft.wiki/w/Reforging/Mining_Tool"
+   },
+   "enchants": [
+    {
+     "name": "Efficiency",
+     "level": "V",
+     "source": "Enchanting Table",
+     "ench": 0,
+     "why": "+Mining Speed. Above V with Silex (needs Hard Stone VII)"
+    },
+    {
+     "name": "Fortune",
+     "level": "Table max",
+     "source": "Enchanting Table",
+     "ench": 0,
+     "why": "+Mining Fortune"
+    },
+    {
+     "name": "Experience",
+     "level": "IV → V",
+     "source": "IV from the Viking, V from Frozen Alex",
+     "ench": 0,
+     "why": "Chance for double Mining XP"
+    },
+    {
+     "name": "Compact",
+     "level": "I → X",
+     "source": "Levels up as you mine",
+     "ench": 0,
+     "why": "Mining Wisdom and enchanted drops"
+    },
+    {
+     "name": "Flowstate",
+     "level": "I–III",
+     "source": "Active Mining Events",
+     "ench": 15,
+     "why": "Mining Speed while you keep breaking blocks"
+    },
+    {
+     "name": "Prismatic",
+     "level": "I → V",
+     "source": "Book recipe at Gemstone VIII, combine books",
+     "ench": 22,
+     "why": "Pristine (0.5 per level): better gemstone quality. Drills only, once you mine gems"
+    },
+    {
+     "name": "Lapidary",
+     "level": "I → V",
+     "source": "Crystal Nucleus loot",
+     "ench": 22,
+     "why": "Up to +50 Gemstone Fortune and +100 Mining Speed on gems"
+    }
+   ],
+   "skip": "Smelting Touch (does nothing for Hard Stone or gems), Silk Touch (blocks Fortune)"
+  },
+  "armor": {
+   "title": "Armor build",
+   "appliesTo": "Heat Armor, Glacite Armor, Golem Armor",
+   "reforge": {
+    "now": "Titanic on every piece (Rare: +20 Health, +20 Defense)",
+    "why": "Best basic reforge for survival in the Hollows",
+    "cost": "500 coins per roll, needs Mining V",
+    "later": "Wise on Heat Armor once you have an AOTE (Rare: +75 Intelligence each, +300 for the set). Jaded (Jaderald from nucleus loot, Mining 30) on mining armor: +45 Mining Speed, +25 Mining Fortune at Legendary",
+    "source": "https://hypixelskyblock.minecraft.wiki/w/Reforging/Armor"
+   },
+   "enchants": [
+    {
+     "name": "Protection",
+     "level": "V",
+     "source": "Enchanting Table (VI–VII from Experiments)",
+     "ench": 0,
+     "why": "+Defense on every piece"
+    },
+    {
+     "name": "Growth",
+     "level": "V",
+     "source": "Enchanting Table (VI–VII from Experiments)",
+     "ench": 5,
+     "why": "+Health on every piece"
+    },
+    {
+     "name": "Blast Protection",
+     "level": "V",
+     "source": "Enchanting Table",
+     "ench": 0,
+     "why": "Defense vs explosions: Yog death blasts. Use it only if Yogs keep killing you"
+    },
+    {
+     "name": "Feather Falling",
+     "level": "V (boots)",
+     "source": "Enchanting Table",
+     "ench": 0,
+     "why": "Less fall damage while dropping down Hollows shafts"
+    },
+    {
+     "name": "Sugar Rush",
+     "level": "I–III (boots)",
+     "source": "Fear Mongerer (Spooky Festival)",
+     "ench": 7,
+     "why": "+Speed"
+    },
+    {
+     "name": "Rejuvenate",
+     "level": "I–V",
+     "source": "Dungeon loot chests",
+     "ench": 10,
+     "why": "Health regen. Later"
+    }
+   ],
+   "skip": "Thorns, Respiration, Depth Strider (no use in the Hollows)"
+  }
+ }
 }

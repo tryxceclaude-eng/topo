@@ -82,12 +82,36 @@
   .list{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
   .item + .item{border-top:1px solid var(--line)}
   .item.done .head .name,.item.done .head .slot{opacity:.5}
-  .head{display:grid;grid-template-columns:24px 16px minmax(0,1fr) 128px 76px;gap:12px;align-items:center;padding:12px 16px;min-height:56px;cursor:pointer;transition:background-color 150ms var(--ease)}
+  .head{display:grid;grid-template-columns:24px 16px minmax(0,1fr) 96px 128px 76px;gap:12px;align-items:center;padding:12px 16px;min-height:56px;cursor:pointer;transition:background-color 150ms var(--ease)}
   .head:hover{background:rgba(237,237,237,.025)}
   .head .pr{font:400 12px/16px var(--mono);color:var(--t3)}
   .head .name{font-size:14px;font-weight:500;display:block}
   .head .slot{font-size:12px;line-height:16px;color:var(--t3);display:block;margin-top:2px}
   .head .st{font-size:13px;color:var(--t2)}
+  .bld{appearance:none;justify-self:start;height:28px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--t2);font:400 13px/20px Geist,sans-serif;cursor:pointer;transition:background-color 150ms var(--ease),color 150ms var(--ease),border-color 150ms var(--ease)}
+  .bld:hover{background:var(--raised);color:var(--t1);border-color:var(--line2)}
+  .bld:active{transform:scale(.97)}
+  dialog.sheet{width:min(680px,calc(100vw - 32px));max-height:calc(100vh - 64px);padding:0;border:1px solid var(--line2);border-radius:16px;background:var(--card);color:var(--t1);overflow:auto;opacity:0;transform:translateY(8px);transition:opacity 220ms var(--ease),transform 220ms var(--ease)}
+  dialog.sheet[open].in{opacity:1;transform:none}
+  dialog.sheet::backdrop{background:rgba(0,0,0,.6)}
+  .sh-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;padding:24px 24px 16px;border-bottom:1px solid var(--line)}
+  .sh-top h3{margin:0;font-size:20px;line-height:28px;font-weight:500}
+  .sh-top p{margin:4px 0 0;color:var(--t3);font-size:13px}
+  .sh-x{appearance:none;flex:none;height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--raised);color:var(--t1);font:400 13px/20px Geist,sans-serif;cursor:pointer}
+  .sh-sec{padding:16px 24px}
+  .sh-sec + .sh-sec{border-top:1px solid var(--line)}
+  .sh-sec h4{margin:0 0 12px;font-size:13px;font-weight:500;color:var(--t2)}
+  .rf{display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px 16px;font-size:13px;line-height:20px}
+  .rf dt{color:var(--t3)} .rf dd{margin:0}
+  .rf dd.dim{color:var(--t2)}
+  .en{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:10px 0;border-top:1px solid var(--line)}
+  .en:first-of-type{border-top:0;padding-top:0}
+  .en .nm{font-size:14px;font-weight:500}
+  .en .lv{font:500 13px/20px var(--mono);color:var(--t1);text-align:right}
+  .en .why{grid-column:1/-1;font-size:13px;color:var(--t2)}
+  .en .from{grid-column:1/-1;font-size:12px;line-height:16px;color:var(--t3);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .en .need{color:var(--now)}
+  .sh-skip{font-size:13px;color:var(--t3)}
   .got{display:flex;gap:8px;align-items:center;justify-content:flex-end;font-size:13px;color:var(--t2);cursor:pointer}
   .got input{appearance:none;width:16px;height:16px;margin:0;border:1px solid var(--line2);border-radius:4px;background:var(--deep);display:grid;place-content:center;cursor:pointer;transition:background-color 150ms var(--ease),border-color 150ms var(--ease)}
   .got input:checked{background:var(--t1);border-color:var(--t1)}
@@ -128,7 +152,7 @@
   @media (max-width:860px){
     header{grid-template-columns:1fr;padding:32px 0 24px}
     .wrap{padding:0 20px}
-    .head{grid-template-columns:16px minmax(0,1fr) 72px;gap:12px}
+    .head{grid-template-columns:16px minmax(0,1fr) auto 72px;gap:12px}
     .head .pr,.head .st{display:none}
     .body{padding:0 16px 16px 44px}
     .dl{grid-template-columns:1fr;gap:2px}
@@ -174,6 +198,7 @@
   <section class="view hidden" id="otherView"></section>
   <footer id="foot"></footer>
 </div>
+<dialog class="sheet" id="sheet" aria-labelledby="shTitle"></dialog>
 
 <script>
 const STATUS = {have:"Have", can_get_now:"Can get now", blocked:"Blocked"};
@@ -279,6 +304,7 @@ function renderTier(){
         <span class="pr">${String(it.priority || "").padStart(2, "0")}</span>
         ${facet(it.status)}
         <span><span class="name">${esc(it.name)}</span><span class="slot">${esc(it.slot)}</span></span>
+        ${it.build && DATA.builds && DATA.builds[it.build] ? `<button class="bld" data-build="${esc(it.build)}" aria-label="Enchants and reforge for ${esc(it.name)}">Enchants</button>` : "<span></span>"}
         <span class="st">${STATUS[it.status] || esc(it.status)}</span>
         <label class="got" onclick="event.stopPropagation()">${it.status === "have" ? "" : "Got it"}<input type="checkbox" data-id="${esc(id)}" ${ticked || it.status === "have" ? "checked" : ""} ${it.status === "have" ? "disabled" : ""} aria-label="Got ${esc(it.name)}"></label>
       </div>
@@ -293,10 +319,34 @@ function renderTier(){
     h.onclick = toggle;
     h.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } };
   });
+  list.querySelectorAll(".bld").forEach(b => b.onclick = e => { e.stopPropagation(); openBuild(b.dataset.build, b.closest(".item").querySelector(".name").textContent); });
   list.querySelectorAll("input[type=checkbox]").forEach(cb => cb.onchange = () => {
     if (cb.checked) done[cb.dataset.id] = 1; else delete done[cb.dataset.id];
     save(); updateProgress(); renderTier();
   });
+}
+
+
+function openBuild(key, itemName){
+  const b = DATA.builds[key], lvl = DATA.enchantingLevel || 0, dlg = document.getElementById("sheet");
+  const r = b.reforge || {};
+  dlg.innerHTML = `
+    <div class="sh-top"><div><h3 id="shTitle">${esc(itemName)}</h3><p>${esc(b.title)}${(() => { const o = b.appliesTo.split(", ").filter(n => !itemName.startsWith(n) && !n.startsWith(itemName.split(" (")[0])); return o.length ? " · also for " + esc(o.join(", ")) : ""; })()}</p></div><button class="sh-x" id="shClose">Close</button></div>
+    <div class="sh-sec"><h4>Reforge</h4><dl class="rf">
+      <dt>Now</dt><dd>${esc(r.now)}</dd>
+      <dt></dt><dd class="dim">${esc(r.why)}${r.cost ? ". " + esc(r.cost) : ""}</dd>
+      <dt>Later</dt><dd class="dim">${esc(r.later)}</dd></dl></div>
+    <div class="sh-sec"><h4>Enchants, in order</h4>
+      ${b.enchants.map(e => `<div class="en"><span class="nm">${esc(e.name)}</span><span class="lv">${esc(e.level)}</span>
+        <span class="why">${esc(e.why)}</span>
+        <span class="from">${facet(e.ench > lvl ? "can_get_now" : "have")}<span>${esc(e.source)}</span>${e.ench ? `<span class="${e.ench > lvl ? "need" : ""}">${e.ench > lvl ? "Needs Enchanting " + e.ench + ", you have " + lvl : "Enchanting " + e.ench}</span>` : ""}</span></div>`).join("")}
+    </div>
+    <div class="sh-sec"><p class="sh-skip">Skip: ${esc(b.skip)}</p><p class="sh-skip" style="margin-top:8px">${link(r.source, "Reforge table")} · ${link("https://hypixelskyblock.minecraft.wiki/w/Enchantments", "Enchantments")}</p></div>`;
+  dlg.showModal(); requestAnimationFrame(() => dlg.classList.add("in"));
+  const close = () => { dlg.classList.remove("in"); setTimeout(() => dlg.close(), 200); };
+  document.getElementById("shClose").onclick = close;
+  dlg.onclick = e => { if (e.target === dlg) close(); };
+  dlg.oncancel = e => { e.preventDefault(); close(); };
 }
 
 function renderPlan(){
