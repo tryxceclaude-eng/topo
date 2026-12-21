@@ -34,7 +34,25 @@
     const totalAP = s => Object.keys(lines).reduce((n, l) => n + (best(s, l)?.ap || 0), 0);
     const bagUsed = s => Object.keys(lines).filter(l => best(s, l)).length;
     const slots = s => D.slots.base + D.slots.perTier * D.slots.tiers.filter(t => tierOf("Redstone Dust", s.coll["Redstone Dust"] || 0) >= t).length + (+s.extraSlots || 0);
-    const rate = (s, m) => +(s.rates || {})[m] || D.materials[m]?.perHour || 0;
+    /* Speed from what you wear. Only used to order the list, never shown.
+       Mining time in ticks = strength * 30 / speed, never under 4. Spread breaks extra blocks per 100. */
+    const UPTIME = .3; // share of the time spent breaking blocks: walking and respawns eat the rest
+    function mined(s, m) {
+      const own = D.gear.filter(g => (s.gear || {})[g.id]), lvl = +s.skills.Mining || 0;
+      const sum = (l, k) => l.reduce((n, g) => n + (g[k] || 0), 0);
+      const armors = [...own.filter(g => g.slot === "armor"), {}], rest = own.filter(g => g.slot !== "armor");
+      return Math.max(...armors.map(a => {
+        const l = [...rest, a], speed = Math.max(50, sum(l, "speed") + sum(l, "speedPerLevel") * lvl);
+        const fortune = 4 * lvl + sum(l, "fortune") + sum(l, m.kind);
+        const ticks = Math.max(4, Math.round(m.strength * 30 / speed));
+        return 20 / ticks * (1 + sum(l, "spread") / 100) * m.base * (1 + fortune / 100) * 3600 * UPTIME;
+      }));
+    }
+    const rate = (s, m) => {
+      const x = D.materials[m]; if (!x) return 0;
+      if (x.mine) return mined(s, x.mine);
+      return (x.perHour || 0) * (x.chop ? D.gear.reduce((n, g) => (s.gear || {})[g.id] && g.chop ? Math.max(n, g.chop) : n, 1) : 1);
+    };
 
     function path(s, it) {            // lower tiers still to make, then the item
       const out = [it]; let cur = it, g = 0;
@@ -122,7 +140,7 @@
       hours = Math.max(hours, .05);
       const atLeast = unmet.some(g => g.type === "other");
       const state = blocked ? "no" : waiting.length ? "event" : unmet.length ? "locked" : "ready";
-      return { it, steps, have, ap, hours, passive, coins, short, parts: parts.sort((a, b) => b.h - a.h), gates: G, unmet, events: ev, waiting, state, blocked, unverified, atLeast, rough, gathered, bought, need, perHour: ap / hours, newSlot: !have };
+      return { it, steps, have, ap, hours, passive, coins, short, parts: parts.sort((a, b) => b.h - a.h), gates: G, unmet, events: ev, waiting, state, blocked, unverified, atLeast, rough, gathered, bought, need, perHour: ap / (hours + coins / 1e6), newSlot: !have };
     }
     function apply(s, r) {            // state after making the item
       const n = cloneState(s);
@@ -144,9 +162,21 @@
         const r = c[0]; cur = apply(cur, r); ap = totalAP(cur); h += r.hours;
         out.push({ ...r, totalAP: ap, totalH: h });
       }
+      // things you only have to pay for come first
+      const shop = r => r.state === "ready" && r.coins > 0 && r.parts.every(p => p.kind === "buy" || p.kind === "stock");
+      out.forEach(r => (r.buy = shop(r)));
+      out = [...out.filter(r => r.buy), ...out.filter(r => !r.buy)]; ap = totalAP(s); out.forEach(r => (r.totalAP = ap += r.ap));
       return { steps: out, ap, hours: h, reached: ap >= target, state: cur, full: slots(cur) - bagUsed(cur) <= 0 };
     }
-    return { byId, lines, evaluate, all, apply, plan, totalAP, bagUsed, slots, best, tierOf, rate };
+    /* gear worth making first: it must save more time on this route than it costs */
+    function gearFirst(s, target, now) {
+      const base = plan(s, target, now).hours;
+      return D.gear.filter(g => g.easy && !(s.gear || {})[g.id]).map(g => {
+        const cost = Object.entries(g.raw).reduce((n, [m, x]) => n + Math.max(0, x - (+s.stock[m] || 0)) / rate(s, m), .1);
+        return { g, saves: base - plan({ ...s, gear: { ...s.gear, [g.id]: 1 } }, target, now).hours - cost };
+      }).filter(x => x.saves > 0).sort((a, b) => b.saves - a.saves).map(x => x.g);
+    }
+    return { gearFirst, byId, lines, evaluate, all, apply, plan, totalAP, bagUsed, slots, best, tierOf, rate };
   }
   function gateLabel(g) {
     const R = ["0", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV"];
